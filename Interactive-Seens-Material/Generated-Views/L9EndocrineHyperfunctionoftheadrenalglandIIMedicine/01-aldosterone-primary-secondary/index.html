@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primary vs. Secondary Hyperaldosteronism</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>Hyperaldosteronism Comparison</h1>
+        <p class="subtitle">Source of Excess Aldosterone & Lecture-Listed Clues (Primary vs. Secondary)</p>
+    </header>
+
+    <main class="main-container">
+        <!-- Control & Case Switcher -->
+        <section class="control-panel">
+            <h2>Select Case to Inspect</h2>
+            <div class="case-buttons">
+                <button id="btn-primary" class="case-btn active" data-case="primary">
+                    Primary Aldosteronism (Conn's Syndrome)
+                </button>
+                <button id="btn-secondary" class="case-btn" data-case="secondary">
+                    Secondary Aldosteronism
+                </button>
+                <button id="btn-licorice" class="case-btn" data-case="licorice">
+                    Black Licorice Mimic
+                </button>
+            </div>
+
+            <div class="action-toolbar">
+                <button id="btn-reset" class="secondary-btn">Reset View</button>
+                <button id="btn-toggle-compare" class="primary-btn">Side-by-Side Comparison</button>
+            </div>
+        </section>
+
+        <!-- Interactive Workspace -->
+        <div class="workspace" id="workspace">
+            <!-- Single View Mode -->
+            <div id="single-view" class="view-panel">
+                <div class="card cause-card">
+                    <h3 id="case-title">Primary Aldosteronism (Conn's Syndrome)</h3>
+                    <div class="badge-container">
+                        <span id="stimulus-badge" class="badge primary-badge">Intra-adrenal Stimulus</span>
+                        <span id="renin-badge" class="badge neutral-badge">Measure plasma renin</span>
+                    </div>
+                    <p id="case-description" class="desc-text">
+                        The stimulus for excessive aldosterone production originates directly within the adrenal gland.
+                    </p>
+                    
+                    <div class="causes-list-box">
+                        <h4>Listed Causes / Mechanisms:</h4>
+                        <ul id="causes-ul">
+                            <li>Unilateral adrenal adenoma (70% of cases)</li>
+                            <li>Bilateral adrenal hyperplasia (30% of cases)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card chain-card">
+                    <h3>Pathophysiological Chain & Effects</h3>
+                    <div class="chain-flow" id="chain-flow">
+                        <!-- Dynamically populated chain steps -->
+                    </div>
+                </div>
+
+                <div class="card clinical-card">
+                    <h3>Clinical Manifestations & Findings</h3>
+                    <div class="manifestations-grid" id="manifestations-grid">
+                        <!-- Populated dynamically -->
+                    </div>
+                    <div class="note-box">
+                        <p><strong>Note:</strong> Edema is rare due to the "escape phenomenon" (proximal tubule sodium reabsorption diminution opposes plasma volume expansion). Alkalotic tetany is rare.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side-by-Side Comparison Mode (Hidden by default) -->
+            <div id="compare-view" class="compare-panel hidden">
+                <div class="compare-column">
+                    <h3>Primary Aldosteronism</h3>
+                    <div class="badge primary-badge">Intra-adrenal</div>
+                    <p class="compare-renin"><strong>Renin:</strong> The lecture says to estimate plasma renin; it does not state a primary value or cutoff in this excerpt.</p>
+                    <ul class="compare-list">
+                        <li><strong>Causes:</strong> Unilateral adenoma (70%), Bilateral hyperplasia (30%)</li>
+                        <li><strong>Mechanism:</strong> Autonomous adrenal overproduction</li>
+                        <li><strong>Diagnostic Clue:</strong> Plasma renin estimation is essential to distinguish the types</li>
+                    </ul>
+                </div>
+
+                <div class="compare-column">
+                    <h3>Secondary Aldosteronism</h3>
+                    <div class="badge secondary-badge">Extra-adrenal</div>
+                    <p class="compare-renin"><strong>Renin:</strong> Elevated</p>
+                    <ul class="compare-list">
+                        <li><strong>Causes:</strong> Renal artery stenosis, Cirrhosis, CHF</li>
+                        <li><strong>Mechanism:</strong> Low effective circulating volume &rarr; elevated renin</li>
+                        <li><strong>Diagnostic Clue:</strong> The source states that secondary disease can have elevated renin</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Educational Footer / Boundary Notes -->
+        <section class="boundaries-footer">
+            <p><strong>Core Rule:</strong> Aldosterone reabsorbs sodium and excretes potassium and acid (H+). Sodium retention causes hypertension; potassium excretion causes hypokalemia.</p>
+        </section>
+    </main>
+
+    <script src="./script.js"></script>
+</body>
+</html>

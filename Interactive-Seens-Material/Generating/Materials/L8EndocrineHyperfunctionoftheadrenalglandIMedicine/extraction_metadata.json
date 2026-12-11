@@ -1,0 +1,299 @@
+{
+  "extracted_at": "2026-11-24T02:49:45.587542+00:00",
+  "total_pages": 32,
+  "total_characters": 7196,
+  "pages_with_text": 31,
+  "pages_needing_ocr": 14,
+  "ocr_page_numbers": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    11,
+    12,
+    23,
+    25,
+    26,
+    28,
+    29,
+    30,
+    32
+  ],
+  "total_visual_assets_extracted": 27,
+  "errors": [],
+  "pages": [
+    {
+      "page": 1,
+      "chars": 73,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_1_fig_2.png",
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_1_fig_3.png"
+      ]
+    },
+    {
+      "page": 2,
+      "chars": 197,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_2_fig_2.png",
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_2_fig_4.png"
+      ]
+    },
+    {
+      "page": 3,
+      "chars": 122,
+      "has_text": true,
+      "extraction_method": "ocr_tesseract",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_3_fig_2.png",
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_3_fig_3.png",
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_3_fig_4.png"
+      ]
+    },
+    {
+      "page": 4,
+      "chars": 171,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": []
+    },
+    {
+      "page": 5,
+      "chars": 46,
+      "has_text": false,
+      "extraction_method": "ocr_tesseract",
+      "visual_assets": []
+    },
+    {
+      "page": 6,
+      "chars": 150,
+      "has_text": true,
+      "extraction_method": "ocr_tesseract",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_6_fig_2.png"
+      ]
+    },
+    {
+      "page": 7,
+      "chars": 71,
+      "has_text": true,
+      "extraction_method": "ocr_tesseract",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_7_fig_2.png"
+      ]
+    },
+    {
+      "page": 8,
+      "chars": 208,
+      "has_text": true,
+      "extraction_method": "ocr_tesseract",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_8_fig_2.png"
+      ]
+    },
+    {
+      "page": 9,
+      "chars": 284,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_9_fig_2.png"
+      ]
+    },
+    {
+      "page": 10,
+      "chars": 309,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": []
+    },
+    {
+      "page": 11,
+      "chars": 301,
+      "has_text": true,
+      "extraction_method": "ocr_tesseract",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_11_fig_2.png"
+      ]
+    },
+    {
+      "page": 12,
+      "chars": 563,
+      "has_text": true,
+      "extraction_method": "ocr_tesseract",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_12_fig_2.png"
+      ]
+    },
+    {
+      "page": 13,
+      "chars": 63,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": []
+    },
+    {
+      "page": 14,
+      "chars": 226,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_14_fig_2.png"
+      ]
+    },
+    {
+      "page": 15,
+      "chars": 262,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": []
+    },
+    {
+      "page": 16,
+      "chars": 169,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_16_fig_2.png",
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_16_fig_3.png"
+      ]
+    },
+    {
+      "page": 17,
+      "chars": 175,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_17_fig_2.png"
+      ]
+    },
+    {
+      "page": 18,
+      "chars": 100,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_18_fig_2.png",
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_18_fig_3.png"
+      ]
+    },
+    {
+      "page": 19,
+      "chars": 326,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": []
+    },
+    {
+      "page": 20,
+      "chars": 193,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_20_fig_2.png"
+      ]
+    },
+    {
+      "page": 21,
+      "chars": 65,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_21_fig_2.png"
+      ]
+    },
+    {
+      "page": 22,
+      "chars": 284,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": []
+    },
+    {
+      "page": 23,
+      "chars": 385,
+      "has_text": true,
+      "extraction_method": "ocr_tesseract",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_23_fig_2.png"
+      ]
+    },
+    {
+      "page": 24,
+      "chars": 98,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": []
+    },
+    {
+      "page": 25,
+      "chars": 231,
+      "has_text": true,
+      "extraction_method": "ocr_tesseract",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_25_fig_2.png"
+      ]
+    },
+    {
+      "page": 26,
+      "chars": 229,
+      "has_text": true,
+      "extraction_method": "ocr_tesseract",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_26_fig_2.png"
+      ]
+    },
+    {
+      "page": 27,
+      "chars": 142,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": []
+    },
+    {
+      "page": 28,
+      "chars": 535,
+      "has_text": true,
+      "extraction_method": "ocr_tesseract",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_28_fig_2.png"
+      ]
+    },
+    {
+      "page": 29,
+      "chars": 800,
+      "has_text": true,
+      "extraction_method": "ocr_tesseract",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_29_fig_2.png"
+      ]
+    },
+    {
+      "page": 30,
+      "chars": 64,
+      "has_text": true,
+      "extraction_method": "ocr_tesseract",
+      "visual_assets": [
+        "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_30_fig_3.png"
+      ]
+    },
+    {
+      "page": 31,
+      "chars": 159,
+      "has_text": true,
+      "extraction_method": "pdfplumber",
+      "visual_assets": []
+    },
+    {
+      "page": 32,
+      "chars": 133,
+      "has_text": true,
+      "extraction_method": "ocr_tesseract",
+      "visual_assets": []
+    }
+  ]
+}

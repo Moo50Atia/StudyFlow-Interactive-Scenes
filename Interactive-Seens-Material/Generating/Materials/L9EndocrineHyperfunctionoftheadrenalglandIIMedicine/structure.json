@@ -1,0 +1,174 @@
+{
+  "material": "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine",
+  "source_file": "source.pdf",
+  "route": "Medical",
+  "domain": "Endocrinology",
+  "total_chapters": 2,
+  "total_mini_chapters": 5,
+  "total_lessons": 7,
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "Adrenal Cortex Hormones and Congenital Adrenal Hyperplasia",
+      "mini_chapters": [
+        {
+          "id": "mc1.1",
+          "title": "Steroidogenesis Pathways",
+          "lessons": [
+            {
+              "id": "L1",
+              "title": "Enzymes in Cortisol and Hormone Synthesis",
+              "view_name": "Steroidogenesis_PathwayMap",
+              "page_start": 1,
+              "page_end": 1,
+              "visual_assets": [
+                "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine/assets/page_1_fig_2.png",
+                "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine/assets/page_1_fig_3.png"
+              ],
+              "content_ref": {
+                "sections_in_source": [
+                  "enzymes needed for cortisol synthesis",
+                  "Mineralocorticoids Glucocorticoids Sex hormones"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "mc1.2",
+          "title": "Diagnosis and Treatment of CAH",
+          "lessons": [
+            {
+              "id": "L2",
+              "title": "Clinical Diagnosis and Management",
+              "view_name": "CAH_DiagnosisTreatment",
+              "page_start": 1,
+              "page_end": 1,
+              "visual_assets": [
+                "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine/assets/page_1_fig_2.png",
+                "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine/assets/page_1_fig_3.png"
+              ],
+              "content_ref": {
+                "sections_in_source": [
+                  "Diagnosis",
+                  "Treatment",
+                  "Reference"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "title": "Diseases of the Adrenal Gland",
+      "mini_chapters": [
+        {
+          "id": "mc2.1",
+          "title": "Hyperaldosteronism",
+          "lessons": [
+            {
+              "id": "L3",
+              "title": "Hyperaldosteronism Overview and Causes",
+              "view_name": "Hyperaldosteronism_OverviewFlow",
+              "page_start": 1,
+              "page_end": 3,
+              "visual_assets": [
+                "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine/assets/page_1_fig_2.png",
+                "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine/assets/page_1_fig_3.png",
+                "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine/assets/page_2_fig_2.png",
+                "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine/assets/page_2_fig_4.png",
+                "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine/assets/page_3_fig_2.png",
+                "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine/assets/page_3_fig_3.png",
+                "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine/assets/page_3_fig_4.png"
+              ],
+              "content_ref": {
+                "sections_in_source": [
+                  "Hyperaldosteronism",
+                  "Causes"
+                ]
+              }
+            },
+            {
+              "id": "L4",
+              "title": "Primary and Secondary Aldosteronism Comparison",
+              "view_name": "AldosteronismTypes_ComparisonTable",
+              "page_start": 3,
+              "page_end": 5,
+              "visual_assets": [
+                "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine/assets/page_3_fig_2.png",
+                "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine/assets/page_3_fig_3.png",
+                "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine/assets/page_3_fig_4.png"
+              ],
+              "content_ref": {
+                "sections_in_source": [
+                  "Primary Aldosteronism Secondary Aldosteronism",
+                  "Clinical manifestation",
+                  "Clinical Findings in Primary and Secondary Aldosteronism"
+                ]
+              }
+            },
+            {
+              "id": "L5",
+              "title": "Diagnosis and Treatment of Hyperaldosteronism",
+              "view_name": "AldosteronismDiagnosis_StepProcess",
+              "page_start": 5,
+              "page_end": 6,
+              "visual_assets": [],
+              "content_ref": {
+                "sections_in_source": [
+                  "Diagnosis",
+                  "Treatment"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "mc2.2",
+          "title": "Syndromes of Adrenal Androgen Excess",
+          "lessons": [
+            {
+              "id": "L6",
+              "title": "Adrenal Androgen Excess Causes and Clinical Presentation",
+              "view_name": "AndrogenExcess_ClinicalPresentation",
+              "page_start": 6,
+              "page_end": 8,
+              "visual_assets": [],
+              "content_ref": {
+                "sections_in_source": [
+                  "Syndromes of adrenal androgen excess",
+                  "Causes",
+                  "Clinical presentation"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "mc2.3",
+          "title": "Congenital Adrenal Hyperplasia",
+          "lessons": [
+            {
+              "id": "L7",
+              "title": "Congenital Adrenal Hyperplasia Causes and Pathways",
+              "view_name": "CAHPathways_EnzymaticDefect",
+              "page_start": 8,
+              "page_end": 10,
+              "visual_assets": [
+                "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine/assets/page_9_fig_2.png"
+              ],
+              "content_ref": {
+                "sections_in_source": [
+                  "Congenital adrenal hyperplasia",
+                  "Causes"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

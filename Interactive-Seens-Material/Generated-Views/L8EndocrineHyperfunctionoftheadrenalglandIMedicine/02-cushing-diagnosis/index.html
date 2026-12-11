@@ -1,0 +1,124 @@
+<<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cushing Syndrome: Confirmation and Source Localization</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Cushing Syndrome Diagnostic Portal</h1>
+    <p class="subtitle">Clinical Workflow: Biochemical Confirmation &rarr; Source Localization</p>
+  </header>
+
+  <main class="container">
+    <!-- PHASE 1: BIOCHEMICAL CONFIRMATION -->
+    <section id="confirmation-section" class="card active-phase">
+      <div class="phase-header">
+        <h2>Phase 1: Biochemical Confirmation</h2>
+        <span class="badge">Rule: At least 2 of 3 tests must be positive</span>
+      </div>
+      <p class="instructions">
+        Select screening test results below. A single random cortisol test is unreliable; first-line testing requires evaluating three modalities.
+      </p>
+
+      <div class="warning-banner">
+        <strong>Clinical Warning:</strong> A single random cortisol level is not reliable for diagnosing Cushing syndrome.
+      </div>
+
+      <div class="terminal-grid">
+        <!-- Test 1 -->
+        <div class="terminal-card" id="term-1">
+          <div class="term-title">1. Overnight Dexamethasone Suppression</div>
+          <div class="term-screen" id="screen-1">Result: Pending</div>
+          <button class="test-toggle" onclick="toggleTest(1)" aria-label="Toggle Dexamethasone Test">Toggle Result</button>
+        </div>
+
+        <!-- Test 2 -->
+        <div class="terminal-card" id="term-2">
+          <div class="term-title">2. 24-Hour Urine Free Cortisol</div>
+          <div class="term-screen" id="screen-2">Result: Pending</div>
+          <button class="test-toggle" onclick="toggleTest(2)" aria-label="Toggle 24-Hour Urine Cortisol Test">Toggle Result</button>
+        </div>
+
+        <!-- Test 3 -->
+        <div class="terminal-card" id="term-3">
+          <div class="term-title">3. Late-Night Salivary Cortisol</div>
+          <div class="term-screen" id="screen-3">Result: Pending</div>
+          <button class="test-toggle" onclick="toggleTest(3)" aria-label="Toggle Late-Night Salivary Cortisol Test">Toggle Result</button>
+        </div>
+      </div>
+
+      <div class="status-panel">
+        <div class="metric">
+          <span>Positive Tests Count:</span>
+          <strong id="positive-count">0 / 3</strong>
+        </div>
+        <div class="metric">
+          <span>Confirmation Status:</span>
+          <strong id="confirmation-status" class="status-locked">Locked (Needs &ge; 2 Positive Tests)</strong>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button id="proceed-btn" class="primary-btn" disabled onclick="proceedToLocalization()">
+          Proceed to Source Localization &rarr;
+        </button>
+        <button class="secondary-btn" onclick="resetScene()">Reset All</button>
+      </div>
+    </section>
+
+    <!-- PHASE 2: SOURCE LOCALIZATION -->
+    <section id="localization-section" class="card disabled-phase hidden">
+      <div class="phase-header">
+        <h2>Phase 2: Source Localization (ACTH Assessment)</h2>
+        <span class="badge success-badge">Available after biochemical confirmation</span>
+      </div>
+      <p class="instructions">
+        Once Cushing syndrome is confirmed biochemically, the next step is to check plasma ACTH levels to determine the source etiology.
+      </p>
+
+      <div class="acth-selector">
+        <button class="acth-btn" id="btn-high-acth" onclick="selectACTH('high')">
+          <strong>High Plasma ACTH</strong>
+          <span>Suggests pituitary or ectopic source</span>
+        </button>
+        <button class="acth-btn" id="btn-low-acth" onclick="selectACTH('low')">
+          <strong>Low Plasma ACTH</strong>
+          <span>Suggests adrenal tumor or hyperplasia</span>
+        </button>
+      </div>
+
+      <div id="branch-results" class="branch-container hidden">
+        <div id="high-branch" class="branch-box hidden">
+          <h3>Etiology Branch: High ACTH</h3>
+          <ul>
+            <li><strong>Potential Sources:</strong> ACTH-secreting pituitary adenoma (Cushing Disease) or Ectopic ACTH-producing tumor (e.g., small cell lung carcinoma).</li>
+            <li><strong>Next Investigations:</strong> High-dose DST, MRI of the brain, CT chest/abdomen.</li>
+          </ul>
+        </div>
+
+        <div id="low-branch" class="branch-box hidden">
+          <h3>Etiology Branch: Low ACTH (ACTH-Independent)</h3>
+          <ul>
+            <li><strong>Potential Sources:</strong> Adrenal adenoma, Adrenal carcinoma, or Bilateral adrenal hyperplasia.</li>
+            <li><strong>Next Investigations:</strong> CT/MRI abdomen.</li>
+            <li><strong>Management Note:</strong> Unresectable adrenal tumors may be treated medically with ketoconazole or metyrapone.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="secondary-btn" onclick="returnToConfirmation()">&larr; Return to Confirmation Phase</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Source-bounded educational model based on L8 Endocrine Hyperfunction of the Adrenal Gland &amp; USMLE guidelines.</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

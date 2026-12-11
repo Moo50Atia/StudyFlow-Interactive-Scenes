@@ -1,0 +1,111 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adrenal Androgen Excess Across Age and Sex</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <h1>Adrenal Androgen Excess</h1>
+      <p class="subtitle">Lecture 9: Hyperfunctioning of the Adrenal Gland (Medicine)</p>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="intro-card">
+      <h2>Core Mechanism & Etiology</h2>
+      <p>
+        Adrenal androgen excess results from overproduction of <strong>DHEA</strong> and <strong>androstenedione</strong> in the zona reticularis, which are converted to <strong>testosterone</strong> in extraglandular tissues. Elevated testosterone accounts for most androgenic effects.
+      </p>
+      <div class="etiology-badges">
+        <span class="badge">Congenital Adrenal Hyperplasia (CAH)</span>
+        <span class="badge">Rare Adrenal Adenomas</span>
+        <span class="badge">Adrenal Carcinomas</span>
+      </div>
+    </section>
+
+    <section class="explorer-section">
+      <div class="controls-panel">
+        <h3>Clinical Presentation Explorer</h3>
+        <p class="instruction">Select an age category and a sex to inspect the lecture's specific manifestations.</p>
+        
+        <div class="control-group">
+          <label>Age Stage:</label>
+          <div class="btn-group" role="group" aria-label="Age Stage">
+            <button type="button" class="age-btn active" data-age="intrauterine">Intrauterine</button>
+            <button type="button" class="age-btn" data-age="beforePuberty">Before Puberty</button>
+            <button type="button" class="age-btn" data-age="afterPuberty">After Puberty</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Sex Presentation:</label>
+          <div class="btn-group" role="group" aria-label="Sex Presentation">
+            <button type="button" class="sex-btn active" data-sex="male">Male</button>
+            <button type="button" class="sex-btn" data-sex="female">Female</button>
+          </div>
+        </div>
+
+        <div class="reset-container">
+          <button id="reset-btn" class="secondary-btn">Reset View</button>
+        </div>
+      </div>
+
+      <div class="display-panel" id="display-panel" aria-live="polite">
+        <div class="presentation-header">
+          <span id="selected-age-tag" class="tag">Intrauterine Stage</span>
+          <span id="selected-sex-tag" class="tag tag-sex">Male Presentation</span>
+        </div>
+        <div class="presentation-body">
+          <h3 id="manifestation-title">Macrogenitosoma precox</h3>
+          <p id="manifestation-desc">Premature development of male genitalia and secondary sexual characteristics due to intrauterine androgen excess.</p>
+          <div class="source-attribution">
+            <span class="source-label">Source Context:</span> Lecture 9 slide presentation &amp; course notes.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="comparison-section">
+      <h3>Comparative Overview Across All Groups</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Age Stage</th>
+              <th>Male Presentation</th>
+              <th>Female Presentation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="row-intrauterine" class="table-row">
+              <td><strong>Intrauterine</strong></td>
+              <td class="cell-manifestation">Macrogenitosoma precox</td>
+              <td class="cell-manifestation">Female pseudohermaphroditism</td>
+            </tr>
+            <tr id="row-beforePuberty" class="table-row">
+              <td><strong>Before Puberty</strong></td>
+              <td class="cell-manifestation">Precocious pseudopuberty (spermatogenic function is absent)</td>
+              <td class="cell-manifestation">Primary amenorrhea</td>
+            </tr>
+            <tr id="row-afterPuberty" class="table-row">
+              <td><strong>After Puberty</strong></td>
+              <td class="cell-manifestation">Late manifestations (rare disease)</td>
+              <td class="cell-manifestation">Breast atrophy, secondary amenorrhea, hirsutism</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Educational interactive scene based on L9 Endocrine Hyperfunction of the Adrenal Gland II (Medicine).</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

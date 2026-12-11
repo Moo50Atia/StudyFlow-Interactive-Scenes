@@ -1,0 +1,147 @@
+{
+  "material": "L8EndocrineHyperfunctionoftheadrenalglandIMedicine",
+  "validated_at": "2026-11-24T03:03:04.457854+00:00",
+  "coverage_percentage": 3.2,
+  "total_concepts_in_source": 124,
+  "total_concepts_covered": 4,
+  "semantic_validation_triggered": true,
+  "semantic_coverage_score": 95.0,
+  "missing_concepts": [
+    "acth-producing",
+    "adrenal",
+    "adrenal cancer\n\nbilateral",
+    "adrenal cortex regions\n\nregion hormones controlled",
+    "adrenal glands\nadrenal gland regions\n\nadrenal cortex\n\nadrenal cortex zones\n\nzona fasciculata\nadrenal medulla",
+    "and",
+    "anterior pituitary\nadenoma",
+    "background",
+    "bone",
+    "bruising",
+    "buffalo",
+    "capsule zona aldosterone angiotensin il",
+    "causes",
+    "changes",
+    "clinical findings",
+    "conrad fischer",
+    "cortisol",
+    "cortisol\n\ncortisol",
+    "cortisol cortisol",
+    "crh",
+    "cushing",
+    "cushing\nfirst",
+    "cushing disease",
+    "delta",
+    "dexamethasone",
+    "dexamethasone suppression test\n\ndexamethasone",
+    "diagnosis",
+    "disease",
+    "diseases",
+    "dst",
+    "easy",
+    "ectopic",
+    "ectopic source",
+    "endogenous",
+    "excess",
+    "exogenous",
+    "exposure",
+    "extremities",
+    "faculty",
+    "for",
+    "free",
+    "gain",
+    "give dexamethasone\n\npituitary",
+    "gland",
+    "gland\ncushing",
+    "gland part",
+    "glomerulosa\nzona\nfasciculata cortisol",
+    "glucocorticoid",
+    "hidosterone\nthis",
+    "high-dose"
+  ],
+  "missing_definitions": [],
+  "missing_formulas": [
+    "e >\n\nGive Dexamethasone",
+    "D\n\n=: PRODUCES"
+  ],
+  "missing_diagrams": [],
+  "missing_examples": [],
+  "visualization_readiness": 100.0,
+  "visualization_details": {
+    "S1": {
+      "title": "Pathophysiological Background and Causes of Cushing Syndrome",
+      "readiness_score": 100.0,
+      "recommend_dynamic_view": true
+    },
+    "S2": {
+      "title": "Clinical Manifestations and Diagnostic Approach",
+      "readiness_score": 100.0,
+      "recommend_dynamic_view": true
+    }
+  },
+  "warnings": [],
+  "recommendations": [
+    "Review missing formulas — they may need manual verification"
+  ],
+  "section_validations": [
+    {
+      "section_id": "S1",
+      "lesson_id": "L1",
+      "valid": true,
+      "issues": []
+    },
+    {
+      "section_id": "S1",
+      "lesson_id": "L2",
+      "valid": true,
+      "issues": []
+    },
+    {
+      "section_id": "S2",
+      "lesson_id": "L2",
+      "valid": true,
+      "issues": []
+    },
+    {
+      "section_id": "S1",
+      "lesson_id": "L3",
+      "valid": true,
+      "issues": []
+    },
+    {
+      "section_id": "S1",
+      "lesson_id": "L4",
+      "valid": true,
+      "issues": []
+    },
+    {
+      "section_id": "S2",
+      "lesson_id": "L4",
+      "valid": true,
+      "issues": []
+    },
+    {
+      "section_id": "S1",
+      "lesson_id": "L5",
+      "valid": true,
+      "issues": []
+    },
+    {
+      "section_id": "S2",
+      "lesson_id": "L5",
+      "valid": true,
+      "issues": []
+    },
+    {
+      "section_id": "S1",
+      "lesson_id": "L6",
+      "valid": true,
+      "issues": []
+    },
+    {
+      "section_id": "S2",
+      "lesson_id": "L6",
+      "valid": true,
+      "issues": []
+    }
+  ]
+}

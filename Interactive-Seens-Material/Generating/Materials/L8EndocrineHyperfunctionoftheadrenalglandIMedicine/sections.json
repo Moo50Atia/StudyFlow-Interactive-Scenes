@@ -1,0 +1,286 @@
+{
+  "material": "L8EndocrineHyperfunctionoftheadrenalglandIMedicine",
+  "route": "Medical",
+  "domain": "Endocrinology",
+  "total_lessons": 6,
+  "total_sections": 10,
+  "lessons": [
+    {
+      "lesson_id": "L1",
+      "lesson_title": "Adrenal Gland Structure and Hormones",
+      "sections": [
+        {
+          "section_id": "S1",
+          "title": "Anatomy and Zonal Hormones of the Adrenal Gland",
+          "source_pages": [
+            1,
+            2
+          ],
+          "core_concept": "The adrenal gland is divided into the outer cortex and inner medulla, with the cortex further subdivided into three distinct zones (Glomerulosa, Fasciculata, Reticularis) that secrete specific steroid hormones, while the medulla secretes catecholamines.",
+          "visual_metaphor": "A layered onion or a multi-tiered factory where each specialized floor produces a distinct chemical product from cholesterol.",
+          "key_misconception": "Believing that the entire adrenal cortex produces cortisol uniformly, rather than recognizing the specific anatomical layers responsible for distinct hormone classes.",
+          "content": {
+            "section_identity": "Structural and functional organization of the adrenal gland and its specific hormone production zones.",
+            "core_understanding": "The adrenal cortex synthesizes steroid hormones from cholesterol across three zones: Zona Glomerulosa (mineralocorticoids/aldosterone), Zona Fasciculata (glucocorticoids/cortisol), and Zona Reticularis (androgens). The adrenal medulla produces catecholamines (epinephrine and norepinephrine).",
+            "visual_explanation": "A cross-section of the adrenal gland zooming from the outer capsule through the three distinct cortical zones (Glomerulosa, Fasciculata, Reticularis) down to the central medulla, highlighting the capillary networks supplying each zone.",
+            "scene_script": "1. Display a whole anatomical view of the adrenal gland sitting atop the kidney. 2. Zoom into a cross-section to reveal the outer cortex and inner medulla. 3. Pan through the cortex, highlighting three distinct cellular layers in sequence: Zona Glomerulosa (outermost), Zona Fasciculata (middle, thickest), and Zona Reticularis (innermost). 4. Animate the release of Aldosterone from Glomerulosa, Cortisol from Fasciculata, and Androgens from Reticularis into the rich blood supply.",
+            "dynamic_view_blueprint": "An interactive 3D histological slice where clicking on each zone highlights the specific hormone synthesized, its primary trigger, and downstream physiological effects.",
+            "learning_outcome": "Students will be able to map each zone of the adrenal cortex to its respective hormone product and understand the basic structural layout of the adrenal gland.",
+            "concept_check": "Which zone of the adrenal cortex is primarily responsible for producing cortisol?",
+            "summary": "The adrenal gland features an outer cortex (with Glomerulosa, Fasciculata, and Reticularis producing aldosterone, cortisol, and androgens respectively) and an inner medulla producing catecholamines.",
+            "arabic_explanation": "الغدة الكظرية متقسمة لقشرة برة ونخاع جوه. القشرة نفسها تلات طبقات: أول طبقة برة (Zona Glomerulosa) بتطلع ألدوستيرون، الطبقة اللي في النص والأكبر (Zona Fasciculata) بتطلع كورتيزول، والطبقة اللي جوه (Zona Reticularis) بتطلع هرمونات الذكورة (أندروجينات). أما النخاع اللي جوه خالص فهو المسؤول عن الأدرينالين والنورأدرينالين.",
+            "formulas": "Zona Glomerulosa -> Aldosterone; Zona Fasciculata -> Cortisol; Zona Reticularis -> Adrenal Androgens; Adrenal Medulla -> Epinephrine/Norepinephrine",
+            "real_life_example": "A patient presenting with hyperfunctioning of the adrenal cortex may have excess production restricted to one specific hormone depending on which zone or tumor is driving the pathology, such as an aldosterone-secreting adenoma in the zona glomerulosa causing primary hyperaldosteronism."
+          }
+        }
+      ]
+    },
+    {
+      "lesson_id": "L2",
+      "lesson_title": "Cushing Syndrome Overview and Causes",
+      "sections": [
+        {
+          "section_id": "S1",
+          "title": "Cushing Syndrome Etiology and Pathophysiological Classification",
+          "source_pages": [
+            1,
+            2
+          ],
+          "core_concept": "Cushing syndrome arises from chronic excess cortisol exposure, classified fundamentally into ACTH-dependent and ACTH-independent causes based on pituitary or adrenal origins.",
+          "visual_metaphor": "A thermostat malfunction controlling a heating system (cortisol production), where the problem is either a faulty master control switch (pituitary/ectopic ACTH) or a stuck local furnace burner (adrenal tumor).",
+          "key_misconception": "Believing that all cases of Cushing syndrome are caused by pituitary tumors (Cushing disease); missing ectopic sources and primary adrenal pathologies.",
+          "content": {
+            "section_identity": "Classification and underlying causes of Cushing Syndrome (ACTH-dependent vs. ACTH-independent)",
+            "core_understanding": "Chronic hypercortisolemia leads to widespread metabolic and systemic changes. The origin must be localized by evaluating ACTH levels to separate pituitary/ectopic drivers from primary adrenal hyperfunction.",
+            "visual_explanation": "An interactive flowchart showing the HPA axis (Hypothalamus-Pituitary-Adrenal axis). The upper branch splits into ACTH-dependent causes (Pituitary Adenoma, Ectopic ACTH-secreting Carcinoma) driving high ACTH, and the lower branch shows ACTH-independent causes (Adrenal Adenoma, Adrenal Carcinoma) suppressing ACTH via negative feedback.",
+            "scene_script": "1. Highlight the hypothalamus and pituitary gland releasing ACTH down to the adrenal cortex. 2. Show a pituitary adenoma over-secreting ACTH, causing bilateral adrenal hyperplasia. 3. Shift to an ectopic source (like a lung carcinoma) pumping out ACTH in the periphery. 4. Shift to a unilateral adrenal adenoma autonomously churning out cortisol while the pituitary-derived ACTH shrinks due to negative feedback.",
+            "dynamic_view_blueprint": "A togglable comparative panel where clicking 'ACTH-Dependent' highlights high/normal ACTH with bilateral adrenal growth, and clicking 'ACTH-Independent' highlights suppressed ACTH with one enlarged adrenal gland and one atrophied gland.",
+            "learning_outcome": "Students will be able to differentiate between ACTH-dependent and ACTH-independent etiologies of Cushing Syndrome based on hormone pathway dynamics.",
+            "concept_check": "What happens to endogenous ACTH levels in a patient with an autonomous cortisol-secreting adrenal adenoma?",
+            "summary": "Cushing syndrome is classified into ACTH-dependent (pituitary adenoma, ectopic ACTH) and ACTH-independent (adrenal adenoma, adrenal carcinoma) causes, dictating the diagnostic pathway.",
+            "arabic_explanation": "مرض كوشing معناه زيادة كورتيزول في الجسم لفترة طويلة. المشكلة ممكن تكون من فوق (من الغدة النخامية اللي بتطلع ACTH كتير يخلي الغدة الكظرية تشتغل بزيادة، أو ورم في مكان تاني بيطلع ACTH)، وممكن تكون المشكلة تحت في الغدة الكظرية نفسها (ورم في الكظرية بيطلع كورتيزول لوحده بغض النظر عن النخامية، وفي الحالة دي الـ ACTH بيكون قليل لأن الجسم بيحاول يهدي النخامية).",
+            "formulas": "ACTH-dependent: High/Normal ACTH, Bilateral Adrenal Hyperplasia. ACTH-independent: Low ACTH (< 5 pg/mL), Unilateral Adrenal Mass / Adrenal Atrophy.",
+            "real_life_example": "A 45-year-old patient presents with central obesity, purple striae, and high blood pressure. Labs reveal undetectable ACTH levels, pointing towards a primary adrenal adenoma rather than a pituitary tumor."
+          }
+        },
+        {
+          "section_id": "S2",
+          "title": "Diagnostic Workflow and Confirmation of Cushing Syndrome",
+          "source_pages": [
+            2,
+            3
+          ],
+          "core_concept": "Confirming Cushing syndrome requires at least two positive screening tests out of three specific diagnostic modalities before proceeding to source localization.",
+          "visual_metaphor": "A security checkpoint requiring multiple verifications before opening the vault to ensure no false alarms trigger major surgical interventions.",
+          "key_misconception": "Assuming a single elevated cortisol test is sufficient to definitively diagnose Cushing syndrome.",
+          "content": {
+            "section_identity": "First-line diagnostic studies and confirmation criteria for Cushing Syndrome",
+            "core_understanding": "Because of physiological fluctuations in cortisol, diagnosis requires rigorous multi-test confirmation: 1-mg overnight dexamethasone suppression test, 24-hour urine cortisol level, and late night salivary cortisol level, with at least 2 of the 3 tests must be positive.",
+            "visual_explanation": "A dashboard displaying three distinct testing meters representing the diagnostic triad: Dexamethasone Suppression Test, 24-Hour Urine Cortisol, and Late Night Salivary Cortisol. Toggling abnormal values highlights the requirement of 'At least 2 positive tests' to light up the final 'Confirmed Cushing Syndrome' confirmation light.",
+            "scene_script": "1. Display the three diagnostic testing icons on screen. 2. Simulate patient sample collections for urine, saliva, and post-dexamethasone blood draw. 3. Show thresholds being crossed in two of the tests. 4. Animate the transition from suspicion to confirmed diagnosis, immediately prompting the next step: Check ACTH level.",
+            "dynamic_view_blueprint": "An interactive clinical decision tree where users input test results for the 3 screening tools, and the interface automatically evaluates if criteria (at least 2 of 3 positive) are met to unlock the ACTH localization step.",
+            "learning_outcome": "Students will recall and apply the exact diagnostic criteria and first-line tests required to confirm Cushing syndrome.",
+            "concept_check": "What are the first-line diagnostic studies used to confirm Cushing syndrome, and how many must be positive?",
+            "summary": "Diagnosis relies on the 1-mg overnight dexamethasone suppression test, 24-hour urine cortisol level, and late night salivary cortisol level, with at least 2 of the 3 tests must be positive. Once confirmed, the next step is to check ACTH level to differentiate ACTH-dependent vs ACTH-independent causes.",
+            "arabic_explanation": "عشان نأكد إن العيان عنده كوشينج بجد ومش مجرد زيادة كورتيزول مؤقتة بسبب توتر أو مرض تاني، لازم نعمل 3 تحاليل (نختار منهم أو نعملهم كلهم ونشوف): 1-mg overnight dexamethasone suppression test، و 24-hour urine cortisol level، و late night salivary cortisol level. لازم يكون فيه على الأقل اختبارين إيجابيين (At least 2 of the 3 tests must be positive). بعد ما نأكد التشخيص، الخطوة الجاية فوراً هي: Check ACTH level عشان نفرق هل السبب من فوق (ACTH-dependent) ولا من الغدة نفسها (ACTH-independent).",
+            "formulas": "1-mg overnight dexamethasone suppression test, 24-hour urine cortisol level, Late night salivary cortisol level. Rule: At least 2 of the 3 tests must be positive. Next step: Check ACTH level to differentiate ACTH-dependent vs ACTH-independent causes.",
+            "real_life_example": "A patient with suspected hypercortisolemia undergoes both a late night salivary cortisol test (which is high) and a 24-hour urine cortisol test (which is also high). With 2 positive tests, Cushing syndrome is confirmed, and the physician orders an ACTH level test to find the source."
+          }
+        }
+      ]
+    },
+    {
+      "lesson_id": "L3",
+      "lesson_title": "Clinical Findings of Cushing Syndrome",
+      "sections": [
+        {
+          "section_id": "S1",
+          "title": "Clinical Presentation and Pathophysiology of Cushing Syndrome",
+          "source_pages": [
+            1,
+            2,
+            3
+          ],
+          "core_concept": "Excess cortisol leads to widespread metabolic, musculoskeletal, and dermatological changes due to chronic glucocorticoid overexposure.",
+          "visual_metaphor": "A metabolic redistribution warehouse where fat is actively sucked from the extremities and piled high onto the trunk, face, and back.",
+          "key_misconception": "Thinking that all weight gain in Cushing syndrome is uniform across the entire body.",
+          "content": {
+            "section_identity": "Covers the classic physical findings, metabolic alterations, and tissue-level breakdown resulting from chronic hypercortisolemia.",
+            "core_understanding": "Chronic excess cortisol causes protein catabolism in muscle and skin, central fat redistribution, hypertension via mineralocorticoid receptor cross-activation, and secondary suppression of bone formation.",
+            "visual_explanation": "An interactive 3D human avatar showing fat redistribution (moon facies, buffalo hump, central obesity), purple striae from collagen breakdown, and muscle wasting in the arms and legs.",
+            "scene_script": "Step 1: Display a patient silhouette highlighting central fat accumulation. Step 2: Zoom into the skin dermis to show collagen fibers thinning and tearing (striae). Step 3: Zoom into skeletal muscle to show amino acid export and muscle fiber atrophy.",
+            "dynamic_view_blueprint": "A togglable anatomical model where users can click on different organ systems (skin, bone, muscle, vasculature) to see how excess cortisol alters local tissue function.",
+            "learning_outcome": "Students will be able to recognize the characteristic physical exam findings of Cushing syndrome and link them directly to cortisol's metabolic actions.",
+            "concept_check": "Why do patients with Cushing syndrome develop proximal muscle weakness rather than distal weakness?",
+            "summary": "Cushing syndrome presents with central obesity, moon facies, buffalo hump, purple striae, proximal muscle weakness, hypertension, and osteoporosis due to catabolic and mineralocorticoid effects of excess cortisol.",
+            "arabic_explanation": "الكورتيزون الزيادة بيعمل بلاوي في الجسم؛ بيقعد الدهون في النص (البطن والرقبة والوش زي الـ moon face و buffalo hump) ويسيب الاطراف رفيعة عشان بيعكس بروتين العضلات، وبيبوظ الكولاجين في الجلد فيعمل خطوط حمراء أو بنفسجية (striae)، وبيعلّي الضغط والسكر.",
+            "formulas": "None",
+            "real_life_example": "A 42-year-old patient presents with new-onset high blood pressure, central weight gain, easy bruising, and purple stretch marks on the abdomen over the past 6 months."
+          }
+        }
+      ]
+    },
+    {
+      "lesson_id": "L4",
+      "lesson_title": "Diagnosis and Localization of Cushing Syndrome",
+      "sections": [
+        {
+          "section_id": "S1",
+          "title": "Screening and Initial Confirmation of Cushing Syndrome",
+          "source_pages": [
+            1,
+            2
+          ],
+          "core_concept": "Initial biochemical confirmation of hypercortisolism using first-line diagnostic tests.",
+          "visual_metaphor": "A multi-layered security filter checking cortisol levels across different physiological states.",
+          "key_misconception": "Relying on a single normal cortisol test or a single positive screening test to establish the diagnosis of Cushing syndrome.",
+          "content": {
+            "section_identity": "First-line screening and biochemical confirmation of Cushing Syndrome.",
+            "core_pathological_mechanism": "Loss of normal circadian rhythm and failure of negative feedback suppression in cortisol-secreting states lead to persistently elevated cortisol levels throughout the day and night.",
+            "visual_first_explanation": "Visualize a 24-hour timeline where normal cortisol dips low at night. In Cushing syndrome, the curve stays flat and elevated. Three distinct testing doors block the pathway, requiring at least two to be breached to confirm excess.",
+            "visual_scene_script": "Show a patient timeline graphic. Panel 1: 1-mg overnight dexamethasone suppression test where dexamethasone fails to suppress cortisol. Panel 2: A 24-hour urine collection container overflowing with free cortisol. Panel 3: A late-night salivary swab showing high midnight cortisol. Highlight that at least two of these three tests must be positive.",
+            "dynamic_view_blueprint": "An interactive dashboard where users select screening tests (1-mg overnight dexamethasone suppression test, 24-hour urine cortisol level, late night salivary cortisol level) and observe whether the results meet the threshold of at least 2 out of 3 positive tests for confirmation.",
+            "clinical_learning_outcome": "Students will be able to list the first-line diagnostic studies for Cushing syndrome and state the criteria required for confirmation.",
+            "concept_check": "How many first-line screening tests must be positive to confirm Cushing syndrome?",
+            "conceptual_summary": "Diagnosis requires biochemical confirmation using first-line tests: 1-mg overnight dexamethasone suppression test, 24-hour urine cortisol level, and late night salivary cortisol level, with at least 2 of the 3 tests being positive.",
+            "arabic_explanation": "علشان نشخص متلازمة كوشینگ صح، بنحتاج نعمل 3 اختبارات أولية: اختبار الديكساميثازون بالليل (1-mg overnight dexamethasone suppression test)، تحليل الكورتيزول في البول خلال 24 ساعة (24-hour urine cortisol level)، وتحليل الكورتيزول في اللعاب بالليل (late night salivary cortisol level). لازم على الأقل اختبارين منهم يطلعوا إيجابيين عشان نأكد التشخيص.",
+            "diagnostic_rules": "1-mg overnight dexamethasone suppression test, 24-hour urine cortisol level, Late night salivary cortisol level. At least 2 of the 3 tests must be positive.",
+            "clinical_scenario": "مريض دخل العيادة بزيادة وزن في الوزن، علامات جلدية وارتفاع ضغط. الطبيب طلب عمل اختبارات أولية (1-mg overnight dexamethasone suppression test و 24-hour urine cortisol level) وطلعوا الاتنين إيجابيين، فتم تأكيد التشخيص والانتقال لمرحلة تحديد السبب."
+          }
+        },
+        {
+          "section_id": "S2",
+          "title": "Localization and ACTH Level Evaluation",
+          "source_pages": [
+            2,
+            3
+          ],
+          "core_concept": "Differentiating between ACTH-dependent and ACTH-independent causes of Cushing syndrome using plasma ACTH levels.",
+          "visual_metaphor": "A fork in the road where the ACTH level acts as the directional sign pointing either toward the pituitary/ectopic source or the adrenal gland itself.",
+          "key_misconception": "Assuming all forms of Cushing syndrome originate directly from a primary tumor in the adrenal cortex.",
+          "content": {
+            "section_identity": "Second-line diagnostic localization via ACTH level evaluation.",
+            "core_pathological_mechanism": "Excess cortisol can be driven centrally by excessive ACTH secretion (pituitary adenoma or ectopic tumor) or autonomously produced by the adrenal cortex independent of ACTH, which suppresses pituitary ACTH via negative feedback.",
+            "visual_first_explanation": "Visualize a central control panel measuring circulating ACTH in the blood. If ACTH is high or normal, the signal comes from above (ACTH-dependent: pituitary or ectopic). If ACTH is suppressed/low, the signal comes from the adrenal gland itself (ACTH-independent: adenoma or carcinoma).",
+            "visual_scene_script": "Show a flowchart starting with confirmed Cushing syndrome. Step 1: Check ACTH level. Branch A (High/Normal ACTH): points to ACTH-dependent Cushing Syndrome (Pituitary Adenoma or Ectopic ACTH-secreting Carcinoma). Branch B (Low/Suppressed ACTH): points to ACTH-independent Cushing Syndrome (Adrenal Adenoma or Adrenal Carcinoma).",
+            "dynamic_view_blueprint": "A branching flowchart visualizer where entering a low or high ACTH value automatically lights up the respective pathological category (ACTH-dependent vs. ACTH-independent) and potential underlying anatomical tumors.",
+            "clinical_learning_outcome": "Students will be able to explain the role of plasma ACTH levels in localizing the source of Cushing syndrome after biochemical confirmation.",
+            "concept_check": "Once Cushing syndrome is confirmed, what is the next diagnostic step to identify the source?",
+            "conceptual_summary": "After confirming Cushing syndrome, the next step is to check the ACTH level to differentiate between ACTH-dependent causes (pituitary/ectopic) and ACTH-independent causes (adrenal tumors).",
+            "arabic_explanation": "بعد ما نتأكد إن المريض عنده كوشینگ، الخطوة اللي بعدها هي إننا نقيس هرمون الـ ACTH في الدم (Check ACTH level). الهدف هو نفرق هل المشكلة بسبب زيادة الـ ACTH (يعني ACTH-dependent زي ورم الغدة النخامية أو ورم غريب بيفرز ACTH) ولا الغدة الكظرية هي اللي بتطلع كورتيزون لوحدها والـ ACTH واطي (يعني ACTH-independent زي ورم في الغدة الكظرية نفسها).",
+            "diagnostic_rules": "Check ACTH level to differentiate ACTH-dependent vs ACTH-independent causes.",
+            "clinical_scenario": "مريضة تأكد إصابتها بكوشینگ، وطلب الدكتور تحليل الـ ACTH فطلع واطي جداً (Suppressed)، وده وجهه فوراً للبحث عن ورم في الغدة الكظرية (Adrenal Adenoma) وتجنب الفحوصات الخاصة بالنخامية."
+          }
+        }
+      ]
+    },
+    {
+      "lesson_id": "L5",
+      "lesson_title": "Diagnosis and ACTH Level Evaluation",
+      "sections": [
+        {
+          "section_id": "S1",
+          "title": "Confirmatory Tests for Cushing Syndrome",
+          "source_pages": [
+            44,
+            45
+          ],
+          "core_concept": "Establishing the diagnosis of hypercortisolism using first-line diagnostic modalities.",
+          "visual_metaphor": "A three-lock security vault where at least two keys must be turned to confirm excess cortisol production.",
+          "key_misconception": "Believing that a single positive test is sufficient to definitively diagnose Cushing syndrome.",
+          "content": {
+            "section_identity": "Screening and confirmation protocols for hypercortisolism.",
+            "core_understanding": "Cushing syndrome diagnosis relies on biochemical demonstration of inappropriate, excess cortisol production. At least two of three first-line tests must be positive.",
+            "visual_explanation": "A split-screen infographic displaying three testing pathways: a pill bottle for the dexamethasone suppression test, a collection jug for the 24-hour urine test, and a collection swab for the salivary test.",
+            "scene_script": "Show a patient entering clinic with symptoms. Introduce three diagnostic pillars blinking on screen. Highlight that two must turn green to unlock the formal diagnosis of Cushing syndrome.",
+            "dynamic_view_blueprint": "Interactive checklist where users select test results (1-mg overnight dexamethasone suppression test, 24-hour urine cortisol level, late night salivary cortisol level) and observe whether the diagnostic threshold of at least 2 positive tests is met.",
+            "learning_outcome": "Identify the three first-line diagnostic studies for Cushing syndrome and apply the rule that at least 2 of the 3 tests must be positive.",
+            "concept_check": "How many first-line screening tests must return positive to confirm Cushing syndrome?",
+            "summary": "Diagnosis requires combining results from the 1-mg overnight dexamethasone suppression test, 24-hour urine cortisol level, and late night salivary cortisol level, with at least two positive results required.",
+            "arabic_explanation": "عشان نأكد مرض كوشing (زيادة الكورتيزون)، بنعمل 3 اختبارات أساسية: اختبار الديكساميثازون بالليل، تحليل كورتيزون البول في 24 ساعة، وتحليل اللعاب بالليل. لازم على الأقل اختبارين منهم يطلعوا إيجابيين عشان نقدر نقول إن المريض عنده كوشينج بجد.",
+            "formulas": "1-mg overnight dexamethasone suppression test, 24-hour urine cortisol level, late night salivary cortisol level (at least 2 of the 3 tests must be positive)",
+            "real_life_example": "A 42-year-old woman with central obesity, purple striae, and proximal muscle weakness undergoes initial screening with a 24-hour urine cortisol test (elevated) and a late-night salivary cortisol test (elevated), confirming hypercortisolism."
+          }
+        },
+        {
+          "section_id": "S2",
+          "title": "ACTH Level Evaluation and Localization",
+          "source_pages": [
+            45,
+            46
+          ],
+          "core_concept": "Differentiating between ACTH-dependent and ACTH-independent causes of Cushing syndrome.",
+          "visual_metaphor": "A master control switch: if the brain (pituitary) is driving the adrenal glands, ACTH is high; if the adrenal gland is acting rogue on its own, ACTH is suppressed.",
+          "key_misconception": "Assuming that all cases of Cushing syndrome are caused by primary adrenal tumors.",
+          "content": {
+            "section_identity": "The second diagnostic step following confirmation of hypercortisolism: measuring plasma ACTH.",
+            "core_understanding": "Once Cushing syndrome is confirmed biochemically, checking the ACTH level splits the differential diagnosis into ACTH-dependent causes (pituitary adenoma, ectopic ACTH) versus ACTH-independent causes (adrenal adenoma, adrenal carcinoma).",
+            "visual_explanation": "An algorithmic flowchart branching from 'Cushing Syndrome Confirmed' down to 'Check ACTH Level', splitting into a high/normal ACTH pathway (ACTH-dependent) and a low/suppressed ACTH pathway (ACTH-independent).",
+            "scene_script": "Animate a blood draw tube filling up. The sample is analyzed for ACTH. If ACTH is high, zoom in on the pituitary gland and lungs (ectopic source). If ACTH is low, zoom in directly on the adrenal cortex and its autonomous tumor.",
+            "dynamic_view_blueprint": "A branching decision tree where adjusting the ACTH serum value dynamically highlights either the pituitary/ectopic axis or the primary adrenal gland as the pathological source.",
+            "learning_outcome": "Understand that measuring the ACTH level is the vital next step after confirming Cushing syndrome to categorize the etiology as ACTH-dependent or ACTH-independent.",
+            "concept_check": "What is the immediate next diagnostic step once Cushing syndrome is confirmed to identify the source?",
+            "summary": "Checking the ACTH level allows clinicians to differentiate between ACTH-dependent and ACTH-independent causes of Cushing syndrome, guiding imaging and treatment.",
+            "arabic_explanation": "أول ما نتأكد إن فيه كوشينج، الخطوة الجاية والمهمة جداً هي تحليل هرمون الـ ACTH في الدم. الهدف نعرف هل المشكلة من الغدة النخامية في المخ اللي بتفرز هرمون زيادة (ACTH-dependent) ولا المشكلة أصلًا من الغدة الكظرية نفسها وهي اللي مطلعة كورتيزون بزيادة وموقفة الـ ACTH (ACTH-independent).",
+            "formulas": "Check ACTH level -> Differentiate ACTH-dependent vs ACTH-independent causes",
+            "real_life_example": "A patient with confirmed Cushing syndrome has an undetectable plasma ACTH level < 5 pg/mL, pointing the medical team toward an adrenal adenoma rather than a pituitary source."
+          }
+        }
+      ]
+    },
+    {
+      "lesson_id": "L6",
+      "lesson_title": "Symptoms, Causes, and Background of Cushing Syndrome",
+      "sections": [
+        {
+          "section_id": "S1",
+          "title": "Pathophysiological Background and Causes of Cushing Syndrome",
+          "source_pages": [
+            1,
+            2
+          ],
+          "core_concept": "Excess cortisol exposure leads to characteristic systemic manifestations, divided into ACTH-dependent and ACTH-independent causes.",
+          "visual_metaphor": "An overflowing dam (cortisol overproduction) flooding downstream metabolic pathways and altering body composition.",
+          "key_misconception": "Thinking all Cushing syndrome is caused by pituitary tumors (Cushing disease); missing ectopic or exogenous steroid causes.",
+          "content": {
+            "section_identity": "Overview of Cushing syndrome etiology and classification into ACTH-dependent and independent pathways.",
+            "core_understanding": "Chronically elevated cortisol from endogenous sources (pituitary adenoma, ectopic ACTH, adrenal tumors) or exogenous glucocorticoid use disrupts metabolic, vascular, and immunologic homeostasis.",
+            "visual_explanation": "A dual-pathway diagram showing the hypothalamic-pituitary-adrenal (HPA) axis. On one side, a pituitary adenoma driving ACTH release (ACTH-dependent). On the other, an adrenal adenoma or carcinoma directly pumping out cortisol while suppressing ACTH (ACTH-independent).",
+            "scene_script": "1. Display the normal HPA axis with negative feedback loops. 2. Introduce a pituitary mass driving high ACTH and high cortisol. 3. Switch to an adrenal mass pumping out high cortisol while ACTH drops to zero due to negative feedback.",
+            "dynamic_view_blueprint": "Interactive toggle between ACTH-dependent and ACTH-independent causes, showing hormone level fluctuations (Cortisol vs. ACTH) in real time.",
+            "learning_outcome": "Understand the fundamental distinction between ACTH-dependent and ACTH-independent causes of Cushing syndrome.",
+            "concept_check": "What happens to plasma ACTH levels in a patient with an autonomous cortisol-secreting adrenal adenoma?",
+            "summary": "Cushing syndrome arises from chronic cortisol excess, categorized by whether ACTH drives the excess (dependent) or the adrenal gland acts autonomously (independent).",
+            "arabic_explanation": "متلازمة كوشینگ معناه زيادة هرمون الكورتيزول في الجسم لفترة طويلة. السبب ممكن يكون من الغدة النخامية (بتبعت أكتش كتير يخلي الغدة الكظرية تطلع كورتيزول) أو ورم في الغدة الكظرية نفسها بيطلع كورتيزول لوحده من غير أكتش، أو بسبب أدوية الكورتيزول الخارجية.",
+            "formulas": "ACTH-dependent: High/Normal ACTH + High Cortisol. ACTH-independent: Low ACTH + High Cortisol.",
+            "real_life_example": "A patient taking high-dose oral prednisone for severe asthma develops central obesity, purple striae, and moon facies due to exogenous Cushing syndrome."
+          }
+        },
+        {
+          "section_id": "S2",
+          "title": "Clinical Manifestations and Diagnostic Approach",
+          "source_pages": [
+            3,
+            4
+          ],
+          "core_concept": "Recognizing clinical signs of cortisol excess and applying first-line diagnostic tests followed by ACTH level evaluation.",
+          "visual_metaphor": "A forensic checklist matching physical symptoms (moon facies, buffalo hump) with biochemical diagnostic tests.",
+          "key_misconception": "Relying on a single test or random serum cortisol level to diagnose Cushing syndrome.",
+          "content": {
+            "section_identity": "Clinical features and diagnostic algorithm including screening tests and localization steps.",
+            "core_understanding": "Diagnosis requires confirming hypercortisolemia using at least two of three first-line screening tests, followed by ACTH level evaluation to differentiate causes.",
+            "visual_explanation": "A flowchart showing the diagnostic pathway: suspect clinical signs -> perform 1-mg overnight dexamethasone suppression test, 24-hour urine cortisol level, and late night salivary cortisol level (at least 2 of 3 must be positive) -> check ACTH level to localize.",
+            "scene_script": "1. Highlight characteristic physical findings on a patient avatar. 2. Display the three screening tests lighting up. 3. Transition to the ACTH blood test branching into dependent vs independent pathways.",
+            "dynamic_view_blueprint": "Step-by-step interactive clinical decision tree where clicking each diagnostic test reveals its diagnostic criteria and interpretation.",
+            "learning_outcome": "Master the exact first-line diagnostic tests for Cushing syndrome and the subsequent localization step.",
+            "concept_check": "What are the first-line diagnostic studies used to confirm Cushing syndrome, and how many must be positive?",
+            "summary": "Diagnosis relies on proving persistent cortisol excess via specific tests (1-mg overnight dexamethasone suppression test, 24-hour urine cortisol level, late night salivary cortisol level), with at least 2 of 3 positive, followed by ACTH level evaluation.",
+            "arabic_explanation": "عشان نشخص كوشینگ لازم نعمل اختبارين إيجابيين من تلاتة: اختبار الديكساميثازون بالليل (1-mg overnight dexamethasone suppression test)، أو قياس كورتيزول البول في 24 ساعة (24-hour urine cortisol level)، أو كورتيزول اللعاب بالليل (late night salivary cortisol level). بعد التأكيد بنقيس هرمون الأكتش عشان نعرف السبب جاي منين.",
+            "formulas": "At least 2 of the 3 tests must be positive: 1-mg overnight dexamethasone suppression test, 24-hour urine cortisol level, late night salivary cortisol level.",
+            "real_life_example": "An endocrinologist evaluates a patient with hypertension, weight gain, and proximal muscle weakness by ordering a 24-hour urine free cortisol and a late-night salivary cortisol test."
+          }
+        }
+      ]
+    }
+  ]
+}

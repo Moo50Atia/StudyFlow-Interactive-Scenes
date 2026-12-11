@@ -1,0 +1,36 @@
+{
+  "source_file": "source.pdf",
+  "total_chunks": 2,
+  "total_characters": 7194,
+  "total_pages": 32,
+  "chunk_target_size": 5000,
+  "chunk_overlap": 400,
+  "chunks": [
+    {
+      "id": "d09e8464cf171c946b10229b3d40346eba0b24a8ff9cef26f541b24f3ced7c5b",
+      "start_page": 1,
+      "end_page": 23,
+      "char_count": 4991,
+      "token_estimate": 1247,
+      "start_char_offset": 0,
+      "end_char_offset": 4991,
+      "contains_code": false,
+      "contains_math": false,
+      "contains_tables": false,
+      "contains_images": false
+    },
+    {
+      "id": "82f5bf19c7aca45a5db829dc27d54a6e7071c9a42d5ffa248552a7e1164456f4",
+      "start_page": 21,
+      "end_page": 32,
+      "char_count": 2603,
+      "token_estimate": 650,
+      "start_char_offset": 4591,
+      "end_char_offset": 7194,
+      "contains_code": false,
+      "contains_math": false,
+      "contains_tables": false,
+      "contains_images": false
+    }
+  ]
+}

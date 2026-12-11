@@ -1,0 +1,920 @@
+"""
+Pipeline Orchestrator — Main entry point for the Generating pipeline.
+
+Runs all 12 stages sequentially or individually. Each stage reads the
+previous stage's JSON output and produces its own JSON output.
+All state is stored in Materials/[name]/ as JSON files — no conversational memory.
+
+Usage:
+    # Full pipeline
+    python pipeline.py --input "path/to/file.pdf" --name "CardioLecture"
+
+    # Single stage
+    python pipeline.py --stage structure --name "CardioLecture"
+
+    # List available stages
+    python pipeline.py --list-stages
+"""
+
+import json
+import logging
+import shutil
+import sys
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Optional
+
+# ── Setup logging before imports ───────────────────────────────────────────────
+from Generating.config import LOG_FORMAT, LOG_LEVEL, PIPELINE_RUN_ID_PREFIX
+
+logging.basicConfig(
+    level=getattr(logging, LOG_LEVEL, logging.INFO),
+    format=LOG_FORMAT,
+)
+logger = logging.getLogger("pipeline")
+
+
+# ── Pipeline Stage Registry ───────────────────────────────────────────────────
+
+STAGES = [
+    "extract",          # 1-2: PDF Intake + Text Extraction
+    "ocr",              # 3: OCR Detection & Processing
+    "chunk",            # 4: Text Chunking
+    "vectorize",        # 5: Vectorization (Chunk → Embedding)
+    "route",            # 6: Route Detection
+    "structure",        # 7: Structure Extraction
+    "index",            # 8: Knowledge Index Construction
+    "knowledge_graph",  # 9: Knowledge Graph
+    "questions",        # 10: Question Extraction
+    "sections",         # 11: Section Generation
+    "validate",         # 12: Validation
+    "view_map",         # 13: Dynamic View Mapping
+    "view_prompt",      # 14: Dynamic View Prompt Generation
+    "manifest",         # Final: Manifest Update
+]
+
+
+class Pipeline:
+    """
+    Main pipeline orchestrator.
+
+    Coordinates all 12 stages, manages state via JSON files,
+    and provides independent stage execution.
+
+    Usage:
+        pipeline = Pipeline(material_name="CardioLecture")
+        pipeline.run_full(pdf_path="path/to/file.pdf")
+    """
+
+    def __init__(
+        self,
+        material_name: str,
+        api_key: Optional[str] = None,
+        ai_provider: Optional[str] = None,
+        ai_model: Optional[str] = None,
+    ):
+        from Generating.config import get_material_dir
+
+        self.material_name = material_name
+        self.material_dir = get_material_dir(material_name)
+        self.run_id = f"{PIPELINE_RUN_ID_PREFIX}_{uuid.uuid4().hex[:8]}"
+
+        # Lazy-initialized AI client
+        self._ai_client = None
+        self._api_key = api_key
+        self._ai_provider = ai_provider
+        self._ai_model = ai_model
+
+        logger.info(f"Pipeline initialized: {material_name} (run: {self.run_id})")
+        logger.info(f"Working directory: {self.material_dir}")
+
+    @property
+    def ai_client(self):
+        """Lazy-initialize the AI client."""
+        if self._ai_client is None:
+            from Generating.AI.client import AIClient
+            self._ai_client = AIClient(
+                provider=self._ai_provider,
+                api_key=self._api_key,
+                model=self._ai_model,
+            )
+        return self._ai_client
+
+    def run_full(
+        self, 
+        pdf_path: str, 
+        skip_stages: list[str] = None,
+        start_from: str = None,
+        stop_after: str = None,
+    ):
+        """
+        Run the complete pipeline from PDF to final prompts.
+
+        Args:
+            pdf_path: Path to the source PDF.
+            skip_stages: List of stage names to skip.
+            start_from: Stage name to start execution from.
+            stop_after: Stage name to stop execution after.
+        """
+        skip = set(skip_stages or [])
+        # The owner's exact conversational workflow replaces compiled templates.
+        # Keep extraction tools available, but never silently fall back to the
+        # former JSON/medical/question prompt-generation path.
+        if start_from is None and stop_after in (None, "view_prompt", "manifest"):
+            if self._ai_provider not in (None, "gemini"):
+                raise ValueError("The exact lesson workflow requires Gemini.")
+            from Generating.lesson_workflow import run_interactive
+            return run_interactive(
+                pdf_path, self.material_dir / f"lesson-workflow-{self.run_id}",
+                api_key=self._api_key, model=self._ai_model,
+            )
+        logger.info(f"{'═' * 60}")
+        logger.info(f"  FULL PIPELINE RUN: {self.material_name}")
+        logger.info(f"  PDF: {pdf_path}")
+        logger.info(f"  Run ID: {self.run_id}")
+        logger.info(f"{'═' * 60}")
+
+        # Copy source PDF to material directory if we're starting at the beginning
+        if start_from is None or start_from == "extract":
+            pdf_dest = self.material_dir / "source.pdf"
+            if not pdf_dest.exists():
+                shutil.copy2(pdf_path, pdf_dest)
+                logger.info(f"Copied source PDF to: {pdf_dest}")
+
+        start_idx = STAGES.index(start_from) if start_from in STAGES else 0
+        stop_idx = STAGES.index(stop_after) if stop_after in STAGES else len(STAGES) - 1
+
+        from Generating.config import REQUIRE_HUMAN_APPROVAL_AFTER_STAGE_5
+
+        for idx, stage in enumerate(STAGES):
+            if idx < start_idx or idx > stop_idx:
+                continue
+
+            if stage in skip:
+                logger.info(f"\n⏭  Skipping stage: {stage}")
+                continue
+
+            logger.info(f"\n{'─' * 40}")
+            logger.info(f"▸ Stage: {stage}")
+            logger.info(f"{'─' * 40}")
+
+            try:
+                self.run_stage(stage)
+                logger.info(f"✅ Stage {stage} complete")
+                
+                # HITL Pause Check
+                if stage == "structure" and stop_after != "index":
+                    from Generating.config import REQUIRE_HUMAN_APPROVAL_AFTER_STAGE_5
+                    if REQUIRE_HUMAN_APPROVAL_AFTER_STAGE_5:
+                        if stop_after != "structure":  # If it's already meant to stop, don't trigger pause message
+                            logger.warning(
+                                "\n⏸ HITL PAUSE: Pipeline paused after Stage 5 (Structure). "
+                                "Waiting for human review of structure.json. "
+                                "Resume pipeline with: --start-from knowledge_graph"
+                            )
+                            break
+                        
+            except Exception as e:
+                logger.error(f"✗ Stage {stage} failed: {e}")
+                raise
+
+        logger.info(f"\n{'═' * 60}")
+        logger.info(f"  ✅ PIPELINE COMPLETE: {self.material_name}")
+        logger.info(f"  Output: {self.material_dir}")
+        logger.info(f"{'═' * 60}")
+
+    def run_stage(self, stage: str):
+        """Run a single pipeline stage."""
+        if stage in {"route", "structure", "knowledge_graph", "questions", "sections",
+                     "validate", "view_map", "view_prompt"}:
+            raise RuntimeError(
+                "Legacy AI stage disabled: it adds instructions outside the owner's "
+                "workflow. Use python -m Generating.lesson_workflow --input PDF --output NEW_DIR."
+            )
+        if stage not in STAGES:
+            raise ValueError(
+                f"Unknown stage: {stage}. Available: {', '.join(STAGES)}"
+            )
+
+        method = getattr(self, f"_stage_{stage}", None)
+        if method is None:
+            raise NotImplementedError(f"Stage {stage} not implemented")
+
+        method()
+
+    # ── Stage Implementations ─────────────────────────────────────────────────
+
+    def _stage_extract(self):
+        """Stage 1-2: PDF Intake + Text Extraction."""
+        from Generating.Extraction.pdf_extractor import PDFExtractor
+        from Generating.Extraction.text_cleaner import TextCleaner
+        from Generating.config import OCR_BACKEND, OCR_LANGUAGE, OCR_TEXT_DENSITY_THRESHOLD
+
+        pdf_path = self.material_dir / "source.pdf"
+        if not pdf_path.exists():
+            raise FileNotFoundError(f"Source PDF not found: {pdf_path}")
+
+        extractor = PDFExtractor(
+            text_density_threshold=OCR_TEXT_DENSITY_THRESHOLD,
+            ocr_backend=OCR_BACKEND,
+            ocr_language=OCR_LANGUAGE,
+        )
+        result = extractor.extract(str(pdf_path), str(self.material_dir))
+
+        # Clean the extracted text
+        cleaner = TextCleaner()
+        cleaned_text = cleaner.clean(result.full_text)
+
+        # Overwrite with cleaned text
+        text_path = self.material_dir / "extracted_text.txt"
+        with open(text_path, "w", encoding="utf-8") as f:
+            f.write(cleaned_text)
+
+    def _stage_ocr(self):
+        """Stage 3: OCR Detection & Processing (full report)."""
+        from Generating.OCR.ocr_processor import OCRProcessor
+        from Generating.config import OCR_BACKEND, OCR_LANGUAGE
+
+        # Check if OCR is needed (based on extraction metadata)
+        meta_path = self.material_dir / "extraction_metadata.json"
+        if meta_path.exists():
+            with open(meta_path, "r") as f:
+                meta = json.load(f)
+            ocr_pages = meta.get("ocr_page_numbers", [])
+            if not ocr_pages:
+                logger.info("No pages need OCR — skipping full OCR scan")
+                # Still generate an empty report
+                report = {"pages": [], "total_pages_processed": 0}
+                report_path = self.material_dir / "ocr_report.json"
+                with open(report_path, "w") as f:
+                    json.dump(report, f, indent=2)
+                return
+
+        # Run full OCR report
+        processor = OCRProcessor(backend=OCR_BACKEND, language=OCR_LANGUAGE)
+        pdf_path = self.material_dir / "source.pdf"
+        report = processor.process_pdf(str(pdf_path))
+        report.save(str(self.material_dir / "ocr_report.json"))
+
+    def _stage_chunk(self):
+        """Stage 4: Text Chunking."""
+        from Generating.Chunking.chunk_manager import ChunkManager
+
+        text_path = self.material_dir / "extracted_text.txt"
+        with open(text_path, "r", encoding="utf-8") as f:
+            text = f.read()
+
+        # Build page offsets from extraction metadata if available
+        page_offsets = None
+        meta_path = self.material_dir / "extraction_metadata.json"
+        if meta_path.exists():
+            with open(meta_path, "r") as f:
+                meta = json.load(f)
+            # Build approximate page offsets from page character counts
+            pages = meta.get("pages", [])
+            if pages:
+                offset = 0
+                page_offsets = []
+                chars_per_page = len(text) / max(len(pages), 1)
+                for p in pages:
+                    page_num = p.get("page", 0)
+                    page_chars = int(chars_per_page)
+                    page_offsets.append({
+                        "page": page_num,
+                        "start": offset,
+                        "end": offset + page_chars,
+                    })
+                    offset += page_chars
+
+        manager = ChunkManager()
+        manifest = manager.chunk_text(text, page_offsets, "source.pdf")
+        manager.save_manifest(manifest, str(self.material_dir))
+
+    def _stage_vectorize(self):
+        """Stage 5: Vectorization — convert chunks into embedding vectors."""
+        from Generating.Vectorization.vectorization_manager import (
+            VectorizationManager,
+            _get_provider,
+        )
+        from Generating.config import EMBEDDING_PROVIDER
+
+        # Load chunk manifest
+        chunk_manifest_path = self.material_dir / "chunk_manifest.json"
+        if not chunk_manifest_path.exists():
+            raise FileNotFoundError(
+                f"chunk_manifest.json not found: {chunk_manifest_path}. "
+                "Run the 'chunk' stage first."
+            )
+        with open(chunk_manifest_path, "r", encoding="utf-8") as f:
+            chunk_manifest_data = json.load(f)
+
+        # Load full text for chunk slicing
+        text_path = self.material_dir / "extracted_text.txt"
+        with open(text_path, "r", encoding="utf-8") as f:
+            full_text = f.read()
+
+        provider = _get_provider(EMBEDDING_PROVIDER)
+        manager = VectorizationManager(provider)
+        manifest = manager.vectorize(chunk_manifest_data, full_text)
+        manager.save_vectors(manifest, str(self.material_dir))
+
+    def _stage_index(self):
+        """Stage 6: Indexing — build a knowledge index from vectors."""
+        from Generating.Indexing.indexing_manager import IndexingManager
+
+        # Load vectors
+        vectors_path = self.material_dir / "vectors.json"
+        if not vectors_path.exists():
+            raise FileNotFoundError(
+                f"vectors.json not found: {vectors_path}. "
+                "Run the 'vectorize' stage first."
+            )
+        with open(vectors_path, "r", encoding="utf-8") as f:
+            vector_data = json.load(f)
+
+        # Load chunk manifest (for reference resolution)
+        chunk_manifest_path = self.material_dir / "chunk_manifest.json"
+        with open(chunk_manifest_path, "r", encoding="utf-8") as f:
+            chunk_manifest_data = json.load(f)
+
+        # Load full text (for resolving chunk text from offsets)
+        text_path = self.material_dir / "extracted_text.txt"
+        with open(text_path, "r", encoding="utf-8") as f:
+            full_text = f.read()
+
+        # Load structure data if available
+        structure_data = None
+        struct_path = self.material_dir / "structure.json"
+        if struct_path.exists():
+            with open(struct_path, "r", encoding="utf-8") as f:
+                structure_data = json.load(f)
+
+        manager = IndexingManager()
+        index = manager.build_index(vector_data, chunk_manifest_data, full_text, structure_data)
+        manager.save_index(index, str(self.material_dir))
+
+    def _stage_route(self):
+        """Stage 5: Route Detection."""
+        from Generating.RouteDetection.detector import RouteDetector
+
+        text_path = self.material_dir / "extracted_text.txt"
+        with open(text_path, "r", encoding="utf-8") as f:
+            text = f.read()
+
+        detector = RouteDetector()
+        result = detector.detect(text, use_ai=True, ai_client=self.ai_client)
+        detector.save_result(result, str(self.material_dir))
+
+    def _stage_structure(self):
+        """Stage 6: Structure Extraction."""
+        from Generating.Chunking.chunk_manager import ChunkManager
+        from Generating.Structure.structure_extractor import StructureExtractor
+
+        text_path = self.material_dir / "extracted_text.txt"
+        with open(text_path, "r", encoding="utf-8") as f:
+            text = f.read()
+
+        # Load route detection
+        route_path = self.material_dir / "route_detection.json"
+        route = "General"
+        domain = ""
+        if route_path.exists():
+            with open(route_path, "r") as f:
+                route_data = json.load(f)
+            route = route_data.get("route", "General")
+            domain = route_data.get("domain", "")
+
+        # Load chunks
+        chunk_manager = ChunkManager()
+        try:
+            chunk_manifest = chunk_manager.load_manifest(str(self.material_dir))
+            chunk_texts = [
+                chunk_manager.get_chunk_text(text, chunk)
+                for chunk in chunk_manifest.chunks
+            ]
+        except FileNotFoundError:
+            chunk_texts = [text]
+
+        # Extract structure
+        extractor = StructureExtractor(self.ai_client)
+        structure = extractor.extract(
+            text, chunk_texts, route, domain,
+            self.material_name, "source.pdf", str(self.material_dir)
+        )
+        extractor.save_structure(structure, str(self.material_dir))
+
+        # Generate material config
+        config = extractor.generate_material_config(
+            text, route, domain, self.material_name
+        )
+        extractor.save_material_config(config, str(self.material_dir))
+
+    def _stage_knowledge_graph(self):
+        """Stage 7: Knowledge Graph Construction."""
+        from Generating.KnowledgeGraph.graph_builder import GraphBuilder
+        from Generating.Structure.structure_extractor import StructureExtractor
+
+        # Load structure and text
+        extractor = StructureExtractor(self.ai_client)
+        structure = extractor.load_structure(str(self.material_dir))
+
+        text_path = self.material_dir / "extracted_text.txt"
+        with open(text_path, "r", encoding="utf-8") as f:
+            text = f.read()
+
+        builder = GraphBuilder(self.ai_client)
+        graph = builder.build(structure, text)
+        builder.save_graph(graph, str(self.material_dir))
+
+    def _stage_questions(self):
+        """Stage 8: Question Extraction & Mapping."""
+        from Generating.Questions.question_extractor import QuestionExtractor
+        from Generating.Questions.question_classifier import QuestionClassifier
+
+        text_path = self.material_dir / "extracted_text.txt"
+        with open(text_path, "r", encoding="utf-8") as f:
+            text = f.read()
+
+        # Load route
+        route_path = self.material_dir / "route_detection.json"
+        route, domain = "General", ""
+        if route_path.exists():
+            with open(route_path, "r") as f:
+                rd = json.load(f)
+            route = rd.get("route", "General")
+            domain = rd.get("domain", "")
+
+        # Extract questions
+        extractor = QuestionExtractor(self.ai_client)
+        questions = extractor.extract(text, "source.pdf", route, domain)
+
+        # Classify questions
+        structure_path = self.material_dir / "structure.json"
+        chapters = []
+        if structure_path.exists():
+            with open(structure_path, "r") as f:
+                chapters = json.load(f).get("chapters", [])
+
+        classifier = QuestionClassifier(self.ai_client)
+        classified = classifier.classify(questions, chapters)
+
+        extractor.save_questions(classified, str(self.material_dir))
+
+    def _stage_sections(self):
+        """Stage 9: Educational Section Generation."""
+        from Generating.Sections.section_generator import SectionGenerator
+        from Generating.Structure.structure_extractor import StructureExtractor
+
+        # Load structure and text
+        struct_extractor = StructureExtractor(self.ai_client)
+        structure = struct_extractor.load_structure(str(self.material_dir))
+
+        text_path = self.material_dir / "extracted_text.txt"
+        with open(text_path, "r", encoding="utf-8") as f:
+            text = f.read()
+
+        kg_path = self.material_dir / "knowledge_graph.json"
+        kg_data = json.load(open(kg_path, encoding="utf-8")) if kg_path.exists() else None
+
+        q_path = self.material_dir / "questions.json"
+        q_data = json.load(open(q_path, encoding="utf-8")) if q_path.exists() else None
+
+        generator = SectionGenerator(self.ai_client)
+        sections = generator.generate(
+            structure, text, structure.route, structure.domain, kg_data, q_data
+        )
+        generator.save_sections(sections, str(self.material_dir))
+
+    def _stage_validate(self):
+        """Stage 10: Validation."""
+        from Generating.Validation.validator import Validator
+
+        text_path = self.material_dir / "extracted_text.txt"
+        with open(text_path, "r", encoding="utf-8") as f:
+            source_text = f.read()
+
+        sections_path = self.material_dir / "sections.json"
+        with open(sections_path, "r", encoding="utf-8") as f:
+            sections_data = json.load(f)
+
+        validator = Validator(self.ai_client)
+        result = validator.validate(source_text, sections_data)
+        validator.save_validation(result, str(self.material_dir))
+
+    def _stage_view_map(self):
+        """Stage 11: Dynamic View Mapping."""
+        from Generating.DynamicView.view_mapper import ViewMapper
+
+        sections_path = self.material_dir / "sections.json"
+        with open(sections_path, "r", encoding="utf-8") as f:
+            sections_data = json.load(f)
+
+        # Load validation if available
+        validation_data = None
+        validation_path = self.material_dir / "validation.json"
+        if validation_path.exists():
+            with open(validation_path, "r") as f:
+                validation_data = json.load(f)
+
+        route_path = self.material_dir / "route_detection.json"
+        route = "General"
+        if route_path.exists():
+            with open(route_path, "r") as f:
+                route = json.load(f).get("route", "General")
+
+        mapper = ViewMapper(self.ai_client)
+        mapping = mapper.map_sections(sections_data, route, validation_data)
+        mapper.save_mapping(mapping, str(self.material_dir))
+
+    def _stage_view_prompt(self):
+        """Stage 12: Dynamic View Prompt Generation."""
+        from Generating.DynamicView.prompt_generator import PromptGenerator
+
+        mapping_path = self.material_dir / "dynamic_view_mapping.json"
+        with open(mapping_path, "r", encoding="utf-8") as f:
+            mapping_data = json.load(f)
+
+        sections_path = self.material_dir / "sections.json"
+        with open(sections_path, "r", encoding="utf-8") as f:
+            sections_data = json.load(f)
+
+        # Load questions and mapping if available
+        questions = None
+        question_mapping = None
+
+        questions_path = self.material_dir / "questions.json"
+        if questions_path.exists():
+            with open(questions_path, "r") as f:
+                qd = json.load(f)
+                questions = qd.get("questions", [])
+
+        qmap_path = self.material_dir / "question_mapping.json"
+        if qmap_path.exists():
+            with open(qmap_path, "r") as f:
+                question_mapping = json.load(f)
+
+        route_path = self.material_dir / "route_detection.json"
+        route = "General"
+        if route_path.exists():
+            with open(route_path, "r") as f:
+                route = json.load(f).get("route", "General")
+
+        generator = PromptGenerator(self.ai_client, str(self.material_dir))
+        prompts = generator.generate(
+            mapping_data, sections_data, route, question_mapping, questions
+        )
+        generator.save_prompts(prompts)
+
+    def _stage_manifest(self):
+        """Final: Update master manifest."""
+        manifest = {
+            "material": self.material_name,
+            "pipeline_run_id": self.run_id,
+            "completed_at": datetime.now(timezone.utc).isoformat(),
+            "usage_metrics": self.ai_client.get_usage() if self._ai_client else {},
+            "artifacts": {},
+        }
+
+        # Check which artifacts exist
+        artifact_files = {
+            "source_pdf": "source.pdf",
+            "extracted_text": "extracted_text.txt",
+            "extraction_metadata": "extraction_metadata.json",
+            "ocr_report": "ocr_report.json",
+            "chunk_manifest": "chunk_manifest.json",
+            "vectors": "vectors.json",
+            "knowledge_index": "knowledge_index.json",
+            "route_detection": "route_detection.json",
+            "material_config": "material_config.json",
+            "structure": "structure.json",
+            "knowledge_graph": "knowledge_graph.json",
+            "questions": "questions.json",
+            "question_mapping": "question_mapping.json",
+            "sections": "sections.json",
+            "validation": "validation.json",
+            "dynamic_view_mapping": "dynamic_view_mapping.json",
+            "dynamic_view_prompts": "dynamic_view_prompts.json",
+            "dynamic_view_cache": "dynamic_view_cache.json",
+        }
+
+        for key, filename in artifact_files.items():
+            filepath = self.material_dir / filename
+            if filepath.exists():
+                manifest["artifacts"][key] = {
+                    "file": filename,
+                    "exists": True,
+                    "size_bytes": filepath.stat().st_size,
+                }
+            else:
+                manifest["artifacts"][key] = {
+                    "file": filename,
+                    "exists": False,
+                }
+
+        # Load key metrics from existing artifacts
+        try:
+            struct_path = self.material_dir / "structure.json"
+            if struct_path.exists():
+                with open(struct_path, "r") as f:
+                    struct = json.load(f)
+                manifest["total_chapters"] = struct.get("total_chapters", 0)
+                manifest["total_lessons"] = struct.get("total_lessons", 0)
+                manifest["route"] = struct.get("route", "General")
+                manifest["domain"] = struct.get("domain", "")
+        except Exception:
+            pass
+
+        try:
+            val_path = self.material_dir / "validation.json"
+            if val_path.exists():
+                with open(val_path, "r") as f:
+                    val = json.load(f)
+                manifest["coverage_percentage"] = val.get("coverage_percentage", 0)
+                manifest["visualization_readiness"] = val.get("visualization_readiness", 0)
+        except Exception:
+            pass
+
+        # Save manifest
+        manifest_path = self.material_dir / "manifest.json"
+        with open(manifest_path, "w", encoding="utf-8") as f:
+            json.dump(manifest, f, indent=2, ensure_ascii=False)
+        logger.info(f"Saved master manifest: {manifest_path}")
+
+        # Strict referential integrity check (T019)
+        self._check_referential_integrity()
+
+
+    def _check_referential_integrity(self):
+        """Enforce strict referential integrity between manifest chunks and vectors."""
+        chunk_manifest_path = self.material_dir / "chunk_manifest.json"
+        vectors_path = self.material_dir / "vectors.json"
+        index_path = self.material_dir / "knowledge_index.json"
+
+        if not (chunk_manifest_path.exists() and vectors_path.exists() and index_path.exists()):
+            return
+
+        with open(chunk_manifest_path, "r", encoding="utf-8") as f:
+            chunks = json.load(f).get("chunks", [])
+        with open(vectors_path, "r", encoding="utf-8") as f:
+            vectors = json.load(f).get("vectors", [])
+        with open(index_path, "r", encoding="utf-8") as f:
+            entries = json.load(f).get("entries", [])
+
+        chunk_ids = {c.get("id") for c in chunks}
+        vec_ids = {v.get("chunk_id") for v in vectors}
+        idx_ids = {e.get("chunk_id") for e in entries}
+
+        if chunk_ids != vec_ids:
+            raise RuntimeError(
+                f"Referential Integrity Error: Chunk IDs ({len(chunk_ids)}) "
+                f"do not match Vector Chunk IDs ({len(vec_ids)})"
+            )
+        if chunk_ids != idx_ids:
+            raise RuntimeError(
+                f"Referential Integrity Error: Chunk IDs ({len(chunk_ids)}) "
+                f"do not match Index Chunk IDs ({len(idx_ids)})"
+            )
+        
+        logger.info("✅ Referential integrity verified: 1:1 mapping between chunks, vectors, and index.")
+
+# ── CLI Entry Point ───────────────────────────────────────────────────────────
+
+def main():
+    """CLI entry point for the pipeline."""
+    try:
+        import click
+    except ImportError:
+        # Fallback to argparse if click is not installed
+        import argparse
+
+        parser = argparse.ArgumentParser(description="StudyFlow Generating Pipeline")
+        parser.add_argument("--input", "-i", help="Path to source PDF")
+        parser.add_argument("--name", "-n", required=False, help="Material name")
+        parser.add_argument("--stage", "-s", help="Run a specific stage only")
+        parser.add_argument("--api-key", help="AI API key")
+        parser.add_argument("--provider", default="gemini", help="AI provider")
+        parser.add_argument("--model", help="AI model name")
+        parser.add_argument(
+            "--list-stages", action="store_true", help="List available stages"
+        )
+        parser.add_argument(
+            "--index-test", action="store_true",
+            help="Run only preprocessing (Extract → OCR → Chunk → Vectorize → Index)"
+        )
+        parser.add_argument(
+            "--embedding-provider", default=None,
+            help="Embedding provider (gemini, sentence-transformers, etc.)"
+        )
+
+        args = parser.parse_args()
+
+        if args.list_stages:
+            print("Available pipeline stages:")
+            for i, stage in enumerate(STAGES, 1):
+                print(f"  {i:2d}. {stage}")
+            return
+
+        if args.index_test:
+            if not args.input:
+                print("Error: --index-test requires --input")
+                sys.exit(1)
+            _run_index_test(args)
+            return
+
+        if not args.name:
+            print("Error: --name is required for normal pipeline execution")
+            parser.print_help()
+            sys.exit(1)
+
+        pipeline = Pipeline(
+            material_name=args.name,
+            api_key=args.api_key,
+            ai_provider=args.provider,
+            ai_model=args.model,
+        )
+
+        if args.stage:
+            pipeline.run_stage(args.stage)
+        elif args.input:
+            pipeline.run_full(args.input)
+        else:
+            print("Error: --input or --stage required")
+            parser.print_help()
+            sys.exit(1)
+
+        return
+
+    # Click-based CLI (if click is installed)
+    @click.command()
+    @click.option("--input", "-i", "pdf_path", help="Path to source PDF")
+    @click.option("--name", "-n", "material_name", help="Material name")
+    @click.option("--stage", "-s", help="Run a specific stage only")
+    @click.option("--api-key", envvar="STUDYFLOW_AI_API_KEY", help="AI API key")
+    @click.option("--provider", default="gemini", help="AI provider")
+    @click.option("--model", help="AI model name")
+    @click.option("--list-stages", is_flag=True, help="List available stages")
+    @click.option("--skip", multiple=True, help="Stages to skip")
+    @click.option("--start-from", help="Stage to start from")
+    @click.option("--stop-after", help="Stage to stop after")
+    @click.option("--index-test", is_flag=True, help="Run only preprocessing (Extract → OCR → Chunk → Vectorize → Index)")
+    @click.option("--embedding-provider", default=None, help="Embedding provider (gemini, sentence-transformers, etc.)")
+    def cli(pdf_path, material_name, stage, api_key, provider, model, list_stages, skip, start_from, stop_after, index_test, embedding_provider):
+        if list_stages:
+            click.echo("Available pipeline stages:")
+            for i, s in enumerate(STAGES, 1):
+                click.echo(f"  {i:2d}. {s}")
+            return
+
+        if index_test:
+            if not pdf_path:
+                click.echo("Error: --index-test requires --input")
+                raise click.Abort()
+            # Construct a fake args object for _run_index_test
+            class Args:
+                input = pdf_path
+                name = material_name
+                api_key_val = api_key
+                provider_val = provider
+                model_val = model
+                embedding_provider_val = embedding_provider
+                start_from_val = start_from
+            
+            args = Args()
+            args.api_key = api_key
+            args.provider = provider
+            args.model = model
+            args.embedding_provider = embedding_provider
+            args.start_from = start_from
+            
+            _run_index_test(args)
+            return
+
+        if not material_name:
+            click.echo("Error: --name is required for normal pipeline execution")
+            raise click.Abort()
+
+        pipeline = Pipeline(
+            material_name=material_name,
+            api_key=api_key,
+            ai_provider=provider,
+            ai_model=model,
+        )
+
+        if stage:
+            pipeline.run_stage(stage)
+        elif pdf_path or start_from:
+            # If starting from the middle, pdf_path might not be required as source.pdf is already copied
+            pdf_src = pdf_path or str(pipeline.material_dir / "source.pdf")
+            pipeline.run_full(pdf_src, skip_stages=list(skip), start_from=start_from, stop_after=stop_after)
+        else:
+            click.echo("Error: --input, --stage, or --start-from required")
+            raise click.Abort()
+
+    cli()
+
+
+def _run_index_test(args):
+    """
+    Run only the preprocessing pipeline (Extract → Index) and print a summary.
+
+    This is a dedicated test mode for verifying the indexing layer
+    without running the full pipeline.
+    """
+    import time as _time
+    import sys
+
+    start_time = _time.time()
+
+    # Resolve input path (relative or absolute)
+    input_path = Path(args.input)
+    if not input_path.is_absolute():
+        input_path = Path.cwd() / input_path
+
+    if not input_path.exists():
+        print(f"Error: Input file not found: {input_path}")
+        sys.exit(1)
+
+    # Apply embedding provider override if provided
+    if getattr(args, "embedding_provider", None):
+        import Generating.config as cfg
+        cfg.EMBEDDING_PROVIDER = args.embedding_provider
+
+    # Derive material name from filename if not provided
+    material_name = getattr(args, "name", None) or input_path.stem
+
+    pipeline = Pipeline(
+        material_name=material_name,
+        api_key=getattr(args, "api_key", None),
+        ai_provider=getattr(args, "provider", "gemini"),
+        ai_model=getattr(args, "model", None),
+    )
+
+    # Run only preprocessing stages (stop after "index")
+    pipeline.run_full(
+        str(input_path), 
+        start_from=getattr(args, "start_from", None),
+        stop_after="index"
+    )
+
+    elapsed = _time.time() - start_time
+
+    # ── Gather summary metrics ──────────────────────────────────
+    mat_dir = pipeline.material_dir
+
+    total_pages = 0
+    ocr_pages = 0
+    meta_path = mat_dir / "extraction_metadata.json"
+    if meta_path.exists():
+        with open(meta_path, "r") as f:
+            meta = json.load(f)
+        total_pages = meta.get("total_pages", 0)
+        ocr_pages = len(meta.get("ocr_page_numbers", []))
+
+    num_chunks = 0
+    chunk_path = mat_dir / "chunk_manifest.json"
+    if chunk_path.exists():
+        with open(chunk_path, "r") as f:
+            num_chunks = json.load(f).get("total_chunks", 0)
+
+    num_vectors = 0
+    embedding_model = ""
+    vector_dim = 0
+    vectors_path = mat_dir / "vectors.json"
+    if vectors_path.exists():
+        with open(vectors_path, "r") as f:
+            vd = json.load(f)
+        num_vectors = vd.get("total_vectors", 0)
+        embedding_model = vd.get("embedding_model", "")
+        vector_dim = vd.get("vector_dimension", 0)
+
+    index_entries = 0
+    index_size = 0
+    index_path = mat_dir / "knowledge_index.json"
+    if index_path.exists():
+        index_size = index_path.stat().st_size
+        with open(index_path, "r") as f:
+            index_entries = json.load(f).get("total_entries", 0)
+
+    # ── Print summary ───────────────────────────────────────────
+    print(f"\n{'=' * 60}")
+    print(f"  PREPROCESSING AUDIT RESULT: {material_name}")
+    print(f"{'=' * 60}")
+    print(f"  Input file          : {input_path}")
+    print(f"  Total pages         : {total_pages}")
+    print(f"  OCR pages           : {ocr_pages}")
+    print(f"  Number of chunks    : {num_chunks}")
+    print(f"  Number of vectors   : {num_vectors}")
+    print(f"  Embedding model     : {embedding_model}")
+    print(f"  Vector dimension    : {vector_dim}")
+    print(f"  Index entries       : {index_entries}")
+    print(f"  Index size (bytes)  : {index_size}")
+    print(f"  Output directory    : {mat_dir}")
+    print(f"  Total time          : {elapsed:.2f}s")
+    print(f"{'=' * 60}")
+
+    sys.exit(0)
+
+
+if __name__ == "__main__":
+    main()

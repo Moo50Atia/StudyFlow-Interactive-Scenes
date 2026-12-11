@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adrenal Gland Zones and Hormones</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>Adrenal Gland Zones & Hormone Synthesis</h1>
+        <p class="subtitle">Interactive mapping of adrenal cortex layers, medulla, and endocrine outputs.</p>
+    </header>
+
+    <main class="main-container">
+        <!-- Control Bar -->
+        <section class="controls-bar" aria-label="View Mode and Simulation Controls">
+            <div class="mode-toggle-group" role="radiogroup" aria-label="View Mode">
+                <button type="button" class="mode-btn active" data-mode="anatomical" role="radio" aria-checked="true">Anatomical View</button>
+                <button type="button" class="mode-btn" data-mode="hormonal" role="radio" aria-checked="false">Hormonal/Chemical View</button>
+                <button type="button" class="mode-btn" data-mode="functional" role="radio" aria-checked="false">Functional & Control View</button>
+            </div>
+            <div class="action-controls">
+                <button type="button" id="simulate-btn" class="primary-btn">Highlight Zone Outputs</button>
+                <button type="button" id="reset-btn" class="secondary-btn">Reset State</button>
+            </div>
+        </section>
+
+        <div class="content-grid">
+            <!-- Visualizer Section -->
+            <section class="visualizer-section" aria-label="Adrenal Gland Diagram">
+                <div class="canvas-container">
+                    <svg id="adrenal-svg" viewBox="0 0 700 500" width="100%" height="100%" aria-label="Adrenal gland cross section diagram">
+                        <!-- Background Grid / Glow -->
+                        <defs>
+                            <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#ffe082" stop-opacity="0.3" />
+                                <stop offset="100%" stop-color="#ffb300" stop-opacity="0" />
+                            </radialGradient>
+                            <filter id="drop-shadow" x="-10%" y="-10%" width="120%" height="120%">
+                                <feDropShadow dx="2" dy="4" stdDeviation="4" flood-opacity="0.15" />
+                            </filter>
+                        </defs>
+
+                        <!-- Outer Kidney / Adrenal Anchor Base -->
+                        <g id="gland-body" filter="url(#drop-shadow)">
+                            <!-- Capsule / Outer perimeter -->
+                            <path d="M 180,250 C 180,140 260,80 380,80 C 500,80 580,160 560,280 C 540,400 450,430 350,420 C 240,410 180,360 180,250 Z" fill="#e0e0e0" stroke="#757575" stroke-width="3" />
+
+                            <!-- Zona Reticularis (Inner Cortex) -->
+                            <path id="zone-reticularis" class="zone-path" data-zone="reticularis" role="button" tabindex="0" aria-label="Select Zona reticularis" d="M 270,250 C 270,190 310,150 380,150 C 450,150 470,210 460,280 C 450,340 400,360 350,350 C 300,340 270,300 270,250 Z" fill="#ffe0b2" stroke="#f57c00" stroke-width="2" />
+
+                            <!-- Zona Fasciculata (Central Cortex) -->
+                            <path id="zone-fasciculata" class="zone-path" data-zone="fasciculata" role="button" tabindex="0" aria-label="Select Zona fasciculata" d="M 220,250 C 220,150 290,110 380,110 C 470,110 520,180 500,280 C 490,370 410,390 350,390 C 270,390 220,350 220,250 Z" fill="#fff9c4" stroke="#fbc02d" stroke-width="2" />
+
+                            <!-- Zona Glomerulosa (Outer Cortex) -->
+                            <path id="zone-glomerulosa" class="zone-path" data-zone="glomerulosa" role="button" tabindex="0" aria-label="Select Zona glomerulosa" d="M 185,250 C 185,140 265,85 380,85 C 495,85 555,160 540,280 C 525,390 440,415 350,415 C 255,415 185,360 185,250 Z" fill="#e8f5e9" stroke="#4caf50" stroke-width="2" />
+
+                            <!-- Adrenal Medulla (Core) -->
+                            <path id="zone-medulla" class="zone-path" data-zone="medulla" role="button" tabindex="0" aria-label="Select Adrenal medulla" d="M 310,250 C 310,210 340,185 380,185 C 420,185 435,220 430,260 C 425,300 390,320 360,310 C 330,300 310,290 310,250 Z" fill="#ffcdd2" stroke="#e53935" stroke-width="2" />
+                        </g>
+
+                        <!-- Zone Labels (Always visible, clickable) -->
+                        <g class="zone-labels" font-family="sans-serif" font-size="13" font-weight="bold">
+                            <g class="zone-label-trigger" data-zone="glomerulosa" role="button" tabindex="0" aria-label="Select Zona glomerulosa" style="cursor:pointer;">
+                                <rect x="440" y="50" width="150" height="28" rx="4" fill="white" stroke="#4caf50" stroke-width="1.5" />
+                                <text x="515" y="68" text-anchor="middle" fill="#2e7d32">Zona Glomerulosa</text>
+                                <line x1="480" y1="78" x2="450" y2="110" stroke="#4caf50" stroke-width="1.5" />
+                            </g>
+
+                            <g class="zone-label-trigger" data-zone="fasciculata" role="button" tabindex="0" aria-label="Select Zona fasciculata" style="cursor:pointer;">
+                                <rect x="500" y="190" width="150" height="28" rx="4" fill="white" stroke="#fbc02d" stroke-width="1.5" />
+                                <text x="575" y="208" text-anchor="middle" fill="#f57f17">Zona Fasciculata</text>
+                                <line x1="500" y1="204" x2="470" y2="220" stroke="#fbc02d" stroke-width="1.5" />
+                            </g>
+
+                            <g class="zone-label-trigger" data-zone="reticularis" role="button" tabindex="0" aria-label="Select Zona reticularis" style="cursor:pointer;">
+                                <rect x="450" y="370" width="150" height="28" rx="4" fill="white" stroke="#f57c00" stroke-width="1.5" />
+                                <text x="525" y="388" text-anchor="middle" fill="#e65100">Zona Reticularis</text>
+                                <line x1="450" y1="384" x2="420" y2="320" stroke="#f57c00" stroke-width="1.5" />
+                            </g>
+
+                            <g class="zone-label-trigger" data-zone="medulla" role="button" tabindex="0" aria-label="Select Adrenal medulla" style="cursor:pointer;">
+                                <rect x="110" y="190" width="140" height="28" rx="4" fill="white" stroke="#e53935" stroke-width="1.5" />
+                                <text x="180" y="208" text-anchor="middle" fill="#c62828">Adrenal Medulla</text>
+                                <line x1="250" y1="204" x2="330" y2="230" stroke="#e53935" stroke-width="1.5" />
+                            </g>
+                        </g>
+
+                        <!-- Dynamic Simulation Particle Layer -->
+                        <g id="particle-layer">
+                            <!-- Guided zone highlights are presentation only; no biochemical flux is simulated. -->
+                        </g>
+                    </svg>
+                </div>
+                <p class="interaction-hint">Select an adrenal zone with a click or keyboard focus to inspect its lecture-listed hormone output and function.</p>
+            </section>
+
+            <!-- Detail Inspector Panel -->
+            <section class="detail-panel" aria-label="Zone Information and Hormones">
+                <div id="zone-info-card" class="info-card default-state">
+                    <h2 id="info-title">Adrenal Gland Overview</h2>
+                    <p id="info-desc">The adrenal gland is divided into two main structural and functional regions: the <strong>Cortex</strong> (outer layers producing steroid hormones) and the <strong>Medulla</strong> (inner core producing catecholamines).</p>
+                    
+                    <div id="dynamic-details">
+                        <div class="detail-block">
+                            <h3>Cortex Structure</h3>
+                            <ul>
+                                <li><strong>Outer zone (Glomerulosa):</strong> Aldosterone synthesis</li>
+                                <li><strong>Central zone (Fasciculata):</strong> Cortisol synthesis</li>
+                                <li><strong>Inner zone (Reticularis):</strong> Androgen biosynthesis</li>
+                            </ul>
+                        </div>
+                        <div class="detail-block">
+                            <h3>Medulla Structure</h3>
+                            <ul>
+                                <li><strong>Medulla core:</strong> Epinephrine and Norepinephrine</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Misconception Contrast Box -->
+                <div class="contrast-box">
+                    <h4>Educational Note &amp; Misconception Check</h4>
+                    <p id="contrast-text">Each zone has distinct enzymatic pathways and physiological regulation. The entire gland does not produce uniform hormones; cortex regions secrete steroid hormones while the medulla secretes catecholamines via the autonomic nervous system.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>Based on authoritative lecture materials: Hyperfunctioning of the Adrenal Gland I (Medicine).</p>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>

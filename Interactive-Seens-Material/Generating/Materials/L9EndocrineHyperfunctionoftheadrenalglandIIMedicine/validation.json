@@ -1,0 +1,119 @@
+{
+  "material": "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine",
+  "validated_at": "2026-11-24T03:06:07.438104+00:00",
+  "coverage_percentage": 2.1,
+  "total_concepts_in_source": 47,
+  "total_concepts_covered": 1,
+  "semantic_validation_triggered": true,
+  "semantic_coverage_score": 85.0,
+  "missing_concepts": [
+    "acth",
+    "adrenal",
+    "and",
+    "bela",
+    "cah",
+    "causes\ncongenital",
+    "causes\nprimary secondary",
+    "causes\nthe",
+    "chf",
+    "clinical findings",
+    "conrad fischer",
+    "delta",
+    "diseases",
+    "for",
+    "gland",
+    "gland\nhyperaldosteronism\nzona",
+    "gland part",
+    "hsd",
+    "hyperaldosteronism\naldosterone",
+    "hyperaldosteronism\nhyperaldosteronism",
+    "information",
+    "instructor",
+    "kaplan medical",
+    "learning outcomes\nby",
+    "lecture notes",
+    "llta",
+    "loh",
+    "lta",
+    "medicine",
+    "mineralocorticoids glucocorticoids sex",
+    "mri",
+    "nor",
+    "primary aldosteronism secondary aldosteronism\n\ninitiating",
+    "rsi",
+    "science",
+    "secondary aldosteronism\n\ndiagnosis\nestimation",
+    "seventh edition seventh edition",
+    "som testosterone",
+    "technology",
+    "the",
+    "ulty",
+    "unive",
+    "university",
+    "use",
+    "usmle",
+    "zona reticularis\n\nsyndromes"
+  ],
+  "missing_definitions": [],
+  "missing_formulas": [
+    "y\n< Mineralocorticoids Glucocorticoids Sex hormones"
+  ],
+  "missing_diagrams": [],
+  "missing_examples": [],
+  "visualization_readiness": 100.0,
+  "visualization_details": {
+    "S1": {
+      "title": "Hyperaldosteronism and Mineralocorticoid Pathways",
+      "readiness_score": 100.0,
+      "recommend_dynamic_view": true
+    }
+  },
+  "warnings": [],
+  "recommendations": [
+    "Review missing formulas — they may need manual verification"
+  ],
+  "section_validations": [
+    {
+      "section_id": "S1",
+      "lesson_id": "L1",
+      "valid": true,
+      "issues": []
+    },
+    {
+      "section_id": "S1",
+      "lesson_id": "L2",
+      "valid": true,
+      "issues": []
+    },
+    {
+      "section_id": "S1",
+      "lesson_id": "L3",
+      "valid": true,
+      "issues": []
+    },
+    {
+      "section_id": "S1",
+      "lesson_id": "L4",
+      "valid": true,
+      "issues": []
+    },
+    {
+      "section_id": "S1",
+      "lesson_id": "L5",
+      "valid": true,
+      "issues": []
+    },
+    {
+      "section_id": "S1",
+      "lesson_id": "L6",
+      "valid": true,
+      "issues": []
+    },
+    {
+      "section_id": "S1",
+      "lesson_id": "L7",
+      "valid": true,
+      "issues": []
+    }
+  ]
+}

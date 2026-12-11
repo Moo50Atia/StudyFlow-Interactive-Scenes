@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congenital Adrenal Hyperplasia: Pathway & Workup</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <h1>Congenital Adrenal Hyperplasia (CAH)</h1>
+            <p class="subtitle">Pathway, Enzymatic Defect, Androgen Excess, and Clinical Workup</p>
+        </div>
+        <div class="view-mode-toggles" role="toolbar" aria-label="View mode toggles">
+            <button class="mode-btn active" data-mode="pathway" aria-pressed="true">Pathway &amp; Block</button>
+            <button class="mode-btn" data-mode="diagnostic" aria-pressed="false">Diagnostic Workup</button>
+            <button class="mode-btn" data-mode="treatment" aria-pressed="false">Treatment &amp; Principles</button>
+        </div>
+        <button id="reset-pathway-btn" class="secondary-btn">Reset Scene</button>
+    </header>
+
+    <main class="main-container">
+        <!-- PATHWAY VIEW -->
+        <section id="pathway-view" class="view-section active">
+            <div class="control-panel">
+                <div class="control-group">
+                    <label for="enzyme-status-select"><strong>Illustrative pathway state:</strong></label>
+                    <select id="enzyme-status-select">
+                        <option value="normal">Starting view (no deficiency selected)</option>
+                        <option value="blocked">Source-described enzyme deficiency</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="pathway-workspace">
+                <div class="zone-column raw-material">
+                    <div class="node-box">
+                        <h3>Hormone branches</h3>
+                        <p>Source diagram categories</p>
+                        <span class="status-badge">Mineralocorticoid · Glucocorticoid · Sex hormone</span>
+                    </div>
+                    <div class="flow-arrow down">↓</div>
+                    <div class="node-box">
+                        <h3>Pregnenolone</h3>
+                        <p>Diagram detail from the source slide</p>
+                    </div>
+                </div>
+
+                <div class="branches-container">
+                    <!-- Mineralocorticoid Branch -->
+                    <div class="branch-card" data-branch="mineralocorticoid">
+                        <div class="branch-header">
+                            <h4>Mineralocorticoids</h4>
+                            <span class="branch-tag">Zona Glomerulosa</span>
+                        </div>
+                        <div class="branch-steps">
+                            <div class="step-node">Enzymatic Steps</div>
+                            <div class="flow-arrow down">↓</div>
+                            <div class="product-box aldosterone">
+                                <strong>Aldosterone</strong>
+                                <span class="subtext">Salt & Water Balance</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Glucocorticoid Branch -->
+                    <div class="branch-card highlight-target" data-branch="glucocorticoid">
+                        <div class="branch-header">
+                            <h4>Glucocorticoids (Cortisol)</h4>
+                            <span class="branch-tag">Zona Fasciculata</span>
+                        </div>
+                        <div class="branch-steps">
+                            <div id="cortisol-enzyme-box" class="step-node enzyme-node">
+                                <span>Enzymes Needed for Cortisol Synthesis</span>
+                                <span class="ocr-note">(Autosomal Recessive Defects in CAH)</span>
+                            </div>
+                            <div class="flow-arrow down" id="cortisol-arrow">↓</div>
+                            <div id="cortisol-product-box" class="product-box cortisol">
+                                <strong>Cortisol</strong>
+                                <span class="subtext" id="cortisol-status-text">No deficiency selected</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sex Steroid Branch -->
+                    <div class="branch-card" data-branch="sex">
+                        <div class="branch-header">
+                            <h4>Sex Steroids (Androgens)</h4>
+                            <span class="branch-tag">Zona Reticularis</span>
+                        </div>
+                        <div class="branch-steps">
+                            <div class="step-node">DHEA & Androstenedione</div>
+                            <div class="flow-arrow down">↓</div>
+                            <div id="androgen-product-box" class="product-box androgen">
+                                <strong>Testosterone / Androgens</strong>
+                                <span class="subtext" id="androgen-status-text">No excess selected</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pathway-feedback-banner" class="feedback-banner normal">
+                <h3>Starting View: No Deficiency Selected</h3>
+                <p id="feedback-desc">Use the control to inspect the qualitative relationship stated in the lecture. No normal hormone levels or pathway rates are modeled.</p>
+            </div>
+        </section>
+
+        <!-- DIAGNOSTIC VIEW -->
+        <section id="diagnostic-view" class="view-section">
+            <div class="diagnostic-layout">
+                <div class="clinical-considerations">
+                    <h2>Clinical Presentation & Indications</h2>
+                    <p class="section-intro">CAH is the most common adrenal disorder of infancy and childhood. Consider CAH in:</p>
+                    
+                    <div class="presentation-cards">
+                        <div class="p-card">
+                            <h4>Failure to Thrive</h4>
+                            <p>The lecture says to consider CAH in infants exhibiting failure to thrive.</p>
+                        </div>
+                        <div class="p-card">
+                            <h4>Acute Adrenal Insufficiency</h4>
+                            <p>The lecture specifically notes episodes of acute adrenal insufficiency.</p>
+                        </div>
+                        <div class="p-card">
+                            <h4>Salt Wasting / Hypertension</h4>
+                            <p>The lecture lists salt wasting or hypertension; it does not describe pathway-specific patterns here.</p>
+                        </div>
+                        <div class="p-card">
+                            <h4>Androgen Excess Manifestations</h4>
+                            <p>The lecture lists these terms in its adrenal androgen presentation section; this panel does not interpret or expand them.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testing-panel">
+                    <h2>Source-Listed Diagnostic Tests</h2>
+                    <p class="section-intro">The lecture lists these tests but gives no thresholds or result interpretations. Select a test to view that limitation:</p>
+                    
+                    <div class="test-list" role="radiogroup" aria-label="Diagnostic tests">
+                        <button class="test-item active" data-test="17ohp">
+                            <span class="test-name">17-Hydroxyprogesterone (17-OHP)</span>
+                            <span class="test-badge">Listed test</span>
+                        </button>
+                        <button class="test-item" data-test="testosterone">
+                            <span class="test-name">Serum Testosterone</span>
+                            <span class="test-badge">Listed test</span>
+                        </button>
+                        <button class="test-item" data-test="androstenedione">
+                            <span class="test-name">Androstenedione</span>
+                            <span class="test-badge">Listed test</span>
+                        </button>
+                        <button class="test-item" data-test="dhea">
+                            <span class="test-name">Dehydroepiandrosterone (DHEA)</span>
+                            <span class="test-badge">Listed test</span>
+                        </button>
+                        <button class="test-item" data-test="ketosteroid">
+                            <span class="test-name">Urinary 17-Ketosteroids</span>
+                            <span class="test-badge">Listed test</span>
+                        </button>
+                        <button class="test-item" data-test="pregnanetriol">
+                            <span class="test-name">Pregnanetriol</span>
+                            <span class="test-badge">Listed test</span>
+                        </button>
+                    </div>
+
+                    <div id="test-detail-box" class="test-detail-box">
+                        <h3 id="detail-title">17-Hydroxyprogesterone (17-OHP)</h3>
+                        <p id="detail-desc">Listed in the lecture for evaluation; no threshold or result interpretation is provided in the source text.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TREATMENT VIEW -->
+        <section id="treatment-view" class="view-section">
+            <div class="treatment-container">
+                <div class="treatment-card primary">
+                    <div class="treatment-icon">💊</div>
+                    <h2>Glucocorticoid Replacement Therapy</h2>
+                    <p class="treatment-subtitle">Core Treatment Strategy in CAH</p>
+                    
+                    <div class="treatment-body">
+                        <p><strong>Primary Medication:</strong> Hydrocortisone</p>
+                        <p>The lecture lists glucocorticoid (hydrocortisone) replacement as treatment. Further dosing or treatment effects are not specified in this source excerpt.</p>
+                    </div>
+                </div>
+
+                <div class="educational-note">
+                    <h3>Key Educational Takeaways & Misconception Correction</h3>
+                    <ul>
+                        <li>The lecture describes autosomal recessive enzyme deficiencies needed for cortisol synthesis.</li>
+                        <li>It associates these defects with increased adrenal androgen production.</li>
+                        <li>The displayed source diagram names mineralocorticoid, glucocorticoid, and sex-hormone branches; some enzyme labels were not reliably recovered.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Source-bounded educational module based on Medical Curriculum (L9 Endocrine Hyperfunction of the Adrenal Gland II).</p>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>

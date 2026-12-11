@@ -1,0 +1,268 @@
+{
+  "material": "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine",
+  "total_nodes": 17,
+  "total_edges": 13,
+  "nodes": [
+    {
+      "id": "N1",
+      "label": "Hyperaldosteronism",
+      "type": "concept",
+      "chapter_id": "ch2",
+      "lesson_ids": [
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "importance": 0.9
+    },
+    {
+      "id": "N2",
+      "label": "Zona glomerulosa",
+      "type": "concept",
+      "chapter_id": "ch2",
+      "lesson_ids": [
+        "L3"
+      ],
+      "importance": 0.7
+    },
+    {
+      "id": "N3",
+      "label": "Aldosterone",
+      "type": "definition",
+      "chapter_id": "ch2",
+      "lesson_ids": [
+        "L3",
+        "L4"
+      ],
+      "importance": 0.8
+    },
+    {
+      "id": "N4",
+      "label": "Primary Aldosteronism",
+      "type": "concept",
+      "chapter_id": "ch2",
+      "lesson_ids": [
+        "L4",
+        "L5"
+      ],
+      "importance": 0.9
+    },
+    {
+      "id": "N5",
+      "label": "Secondary Aldosteronism",
+      "type": "concept",
+      "chapter_id": "ch2",
+      "lesson_ids": [
+        "L4",
+        "L5"
+      ],
+      "importance": 0.9
+    },
+    {
+      "id": "N6",
+      "label": "Conn's syndrome",
+      "type": "example",
+      "chapter_id": "ch2",
+      "lesson_ids": [
+        "L4"
+      ],
+      "importance": 0.8
+    },
+    {
+      "id": "N7",
+      "label": "Renal artery stenosis",
+      "type": "example",
+      "chapter_id": "ch2",
+      "lesson_ids": [
+        "L4"
+      ],
+      "importance": 0.7
+    },
+    {
+      "id": "N8",
+      "label": "Hypertension",
+      "type": "concept",
+      "chapter_id": "ch2",
+      "lesson_ids": [
+        "L4",
+        "L5"
+      ],
+      "importance": 0.8
+    },
+    {
+      "id": "N9",
+      "label": "Hypokalaemia",
+      "type": "concept",
+      "chapter_id": "ch2",
+      "lesson_ids": [
+        "L4",
+        "L5"
+      ],
+      "importance": 0.8
+    },
+    {
+      "id": "N10",
+      "label": "Diagnosis of Hyperaldosteronism",
+      "type": "procedure",
+      "chapter_id": "ch2",
+      "lesson_ids": [
+        "L5"
+      ],
+      "importance": 0.8
+    },
+    {
+      "id": "N11",
+      "label": "Treatment of Hyperaldosteronism",
+      "type": "procedure",
+      "chapter_id": "ch2",
+      "lesson_ids": [
+        "L5"
+      ],
+      "importance": 0.8
+    },
+    {
+      "id": "N12",
+      "label": "Adrenal Androgen Excess",
+      "type": "concept",
+      "chapter_id": "ch2",
+      "lesson_ids": [
+        "L6",
+        "L7"
+      ],
+      "importance": 0.9
+    },
+    {
+      "id": "N13",
+      "label": "Zona Reticularis",
+      "type": "concept",
+      "chapter_id": "ch2",
+      "lesson_ids": [
+        "L6"
+      ],
+      "importance": 0.7
+    },
+    {
+      "id": "N14",
+      "label": "Dehydroepiandrosterone (DHEA)",
+      "type": "concept",
+      "chapter_id": "ch2",
+      "lesson_ids": [
+        "L6",
+        "L7"
+      ],
+      "importance": 0.8
+    },
+    {
+      "id": "N15",
+      "label": "Androstenedione",
+      "type": "concept",
+      "chapter_id": "ch2",
+      "lesson_ids": [
+        "L6",
+        "L7"
+      ],
+      "importance": 0.8
+    },
+    {
+      "id": "N16",
+      "label": "Testosterone",
+      "type": "concept",
+      "chapter_id": "ch2",
+      "lesson_ids": [
+        "L6"
+      ],
+      "importance": 0.8
+    },
+    {
+      "id": "N17",
+      "label": "Congenital Adrenal Hyperplasia (CAH)",
+      "type": "concept",
+      "chapter_id": "ch2",
+      "lesson_ids": [
+        "L6",
+        "L7"
+      ],
+      "importance": 1.0
+    }
+  ],
+  "edges": [
+    {
+      "source": "N2",
+      "target": "N1",
+      "relation": "leads_to",
+      "weight": 0.8
+    },
+    {
+      "source": "N1",
+      "target": "N3",
+      "relation": "related_to",
+      "weight": 0.9
+    },
+    {
+      "source": "N4",
+      "target": "N5",
+      "relation": "contrasts_with",
+      "weight": 0.9
+    },
+    {
+      "source": "N6",
+      "target": "N4",
+      "relation": "example_of",
+      "weight": 0.9
+    },
+    {
+      "source": "N7",
+      "target": "N5",
+      "relation": "example_of",
+      "weight": 0.8
+    },
+    {
+      "source": "N4",
+      "target": "N8",
+      "relation": "leads_to",
+      "weight": 0.9
+    },
+    {
+      "source": "N4",
+      "target": "N9",
+      "relation": "leads_to",
+      "weight": 0.9
+    },
+    {
+      "source": "N1",
+      "target": "N10",
+      "relation": "related_to",
+      "weight": 0.9
+    },
+    {
+      "source": "N1",
+      "target": "N11",
+      "relation": "related_to",
+      "weight": 0.9
+    },
+    {
+      "source": "N13",
+      "target": "N12",
+      "relation": "leads_to",
+      "weight": 0.8
+    },
+    {
+      "source": "N14",
+      "target": "N16",
+      "relation": "leads_to",
+      "weight": 0.8
+    },
+    {
+      "source": "N15",
+      "target": "N16",
+      "relation": "leads_to",
+      "weight": 0.8
+    },
+    {
+      "source": "N17",
+      "target": "N12",
+      "relation": "leads_to",
+      "weight": 0.9
+    }
+  ]
+}

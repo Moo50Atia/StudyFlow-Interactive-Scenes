@@ -1,0 +1,147 @@
+{
+  "material": "L8EndocrineHyperfunctionoftheadrenalglandIMedicine",
+  "source_file": "source.pdf",
+  "route": "Medical",
+  "domain": "Endocrinology",
+  "total_chapters": 1,
+  "total_mini_chapters": 2,
+  "total_lessons": 6,
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "Diseases of the Adrenal Gland",
+      "mini_chapters": [
+        {
+          "id": "mc1.1",
+          "title": "Adrenal Gland Anatomy and Physiology",
+          "lessons": [
+            {
+              "id": "L1",
+              "title": "Adrenal Gland Structure and Hormones",
+              "view_name": "AdrenalGland_AnatomyDiagram",
+              "page_start": 1,
+              "page_end": 5,
+              "visual_assets": [
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_1_fig_2.png",
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_1_fig_3.png",
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_2_fig_2.png",
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_2_fig_4.png",
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_3_fig_2.png",
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_3_fig_3.png",
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_3_fig_4.png"
+              ],
+              "content_ref": {
+                "sections_in_source": [
+                  "Adrenal gland",
+                  "Adrenal Cortex Regions",
+                  "Summary for secretion"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "mc1.2",
+          "title": "Hyperfunctioning of the Adrenal Gland",
+          "lessons": [
+            {
+              "id": "L2",
+              "title": "Cushing Syndrome Overview and Causes",
+              "view_name": "CushingSyndrome_CausesOverview",
+              "page_start": 6,
+              "page_end": 9,
+              "visual_assets": [
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_6_fig_2.png",
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_7_fig_2.png",
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_8_fig_2.png",
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_9_fig_2.png"
+              ],
+              "content_ref": {
+                "sections_in_source": [
+                  "Hyperfunctioning of the Gland",
+                  "Cushing syndrome",
+                  "Causes"
+                ]
+              }
+            },
+            {
+              "id": "L3",
+              "title": "Clinical Findings of Cushing Syndrome",
+              "view_name": "CushingSyndrome_ClinicalFindingsList",
+              "page_start": 10,
+              "page_end": 15,
+              "visual_assets": [
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_11_fig_2.png",
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_12_fig_2.png",
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_14_fig_2.png"
+              ],
+              "content_ref": {
+                "sections_in_source": [
+                  "Clinical Findings."
+                ]
+              }
+            },
+            {
+              "id": "L4",
+              "title": "Diagnosis and Localization of Cushing Syndrome",
+              "view_name": "CushingSyndrome_DiagnosticWorkflow",
+              "page_start": 16,
+              "page_end": 19,
+              "visual_assets": [
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_16_fig_2.png",
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_16_fig_3.png",
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_17_fig_2.png",
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_18_fig_2.png",
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_18_fig_3.png"
+              ],
+              "content_ref": {
+                "sections_in_source": [
+                  "Diagnosis.",
+                  "Dexamethasone Suppression Test",
+                  "ACTH"
+                ]
+              }
+            },
+            {
+              "id": "L5",
+              "title": "Diagnosis and ACTH Level Evaluation",
+              "view_name": "CushingDiagnosis_FlowChart",
+              "page_start": 1,
+              "page_end": 1,
+              "visual_assets": [
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_1_fig_2.png",
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_1_fig_3.png"
+              ],
+              "content_ref": {
+                "sections_in_source": [
+                  "Diagnosis of Cushing's Syndrome Confirmed",
+                  "Check ACTH Level",
+                  "Treatment"
+                ]
+              }
+            },
+            {
+              "id": "L6",
+              "title": "Symptoms, Causes, and Background of Cushing Syndrome",
+              "view_name": "CushingSymptoms_MindMap",
+              "page_start": 1,
+              "page_end": 1,
+              "visual_assets": [
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_1_fig_2.png",
+                "L8EndocrineHyperfunctionoftheadrenalglandIMedicine/assets/page_1_fig_3.png"
+              ],
+              "content_ref": {
+                "sections_in_source": [
+                  "BACKGROUND",
+                  "SYMPTOMS OF CUSHING SYNDROME",
+                  "CAUSES",
+                  "DIAGNOSIS"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

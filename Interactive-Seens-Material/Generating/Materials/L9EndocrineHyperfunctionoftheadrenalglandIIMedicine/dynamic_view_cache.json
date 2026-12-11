@@ -1,0 +1,17 @@
+{
+  "total_entries": 1,
+  "hits": 6,
+  "misses": 1,
+  "entries": {
+    "95b81789943d2dd021a7ef971e178751282b1e2b3072b89bb036c48af2602598": {
+      "section_id": "S1",
+      "view_name": "AdrenalBiosynthesis_AssemblyLine",
+      "scene_type": "Process",
+      "prompt_type": "concept_dynamic_view",
+      "prompt": "Scene Setup: A 3D interactive process view of the adrenal cortex assembly line featuring Cholesterol raw material, Adrenal cortex zones (Zona Glomerulosa, Fasciculata, Reticularis), Enzymatic workstation operators (CYP11A1, CYP21A2, CYP11B1, CYP11B2, CYP17A1), and three parallel pathway tracks (Mineralocorticoid, Glucocorticoid, Sex steroid). View Mode Toggle active for Chemical (molecular transformations), Mechanical (cellular compartmentalization between mitochondria and ER), and Diagnostic (clinical manifestations of enzymatic blocks like congenital adrenal hyperplasia). Interactions: Slider for 'Enzymatic Activity Rate', Toggle for 'Highlight Pathway', Button for 'Reset Assembly Line'. Animation: Cholesterol flows through specific zone workstations where enzyme operators catalytically modify the steroid core step-by-step down the respective tracks. Final State: Visualizes how specific enzymatic workstations direct cholesterol traffic into distinct hormone products, correcting the misconception that hormones are synthesized via random mixing rather than strict, compartmentalized enzymatic cascades.",
+      "file_name": "Material_L1-Topic_AdrenalBiosynthesis_AssemblyLine.html",
+      "lesson_id": "L1",
+      "lesson_title": "Enzymes in Cortisol and Hormone Synthesis"
+    }
+  }
+}

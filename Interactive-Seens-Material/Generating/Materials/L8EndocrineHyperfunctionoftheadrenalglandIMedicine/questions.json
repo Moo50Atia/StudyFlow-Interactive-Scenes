@@ -1,0 +1,37 @@
+{
+  "total_questions": 2,
+  "questions": [
+    {
+      "question_id": "Q1",
+      "question_text": "What are the first-line diagnostic studies used to confirm Cushing syndrome, and how many must be positive?",
+      "question_type": "short_answer",
+      "source_pdf": "source.pdf",
+      "page": 0,
+      "core_idea": "Cushing syndrome diagnosis",
+      "required_components": [
+        "1-mg overnight dexamethasone suppression test",
+        "24-hour urine cortisol level",
+        "Late night salivary cortisol level",
+        "At least 2 of the 3 tests must be positive"
+      ],
+      "thinking_type": "Recall",
+      "difficulty": "medium",
+      "mapped_topic": "Cushing Syndrome Overview and Causes"
+    },
+    {
+      "question_id": "Q2",
+      "question_text": "Once Cushing syndrome is confirmed, what is the next diagnostic step to identify the source?",
+      "question_type": "short_answer",
+      "source_pdf": "source.pdf",
+      "page": 0,
+      "core_idea": "Cushing syndrome localization via ACTH level",
+      "required_components": [
+        "Check ACTH level",
+        "Differentiate ACTH-dependent vs ACTH-independent causes"
+      ],
+      "thinking_type": "Apply",
+      "difficulty": "medium",
+      "mapped_topic": "Cushing Syndrome Overview and Causes"
+    }
+  ]
+}

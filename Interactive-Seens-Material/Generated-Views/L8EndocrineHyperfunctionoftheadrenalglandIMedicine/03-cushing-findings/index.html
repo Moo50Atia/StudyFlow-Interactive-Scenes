@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cushing Syndrome: Clinical Findings Review</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <h1>Cushing Syndrome: Clinical Findings</h1>
+      <p class="subtitle">Lecture Review Tool — Faculty of Medicine, Delta University (Prof. Elsayed Eid)</p>
+    </div>
+    <div class="disclaimer-badge">
+      <span>Educational & Lecture Review Only (Not a Diagnostic Tool)</span>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Left Panel: Body Map / Interactive Anatomy -->
+    <section class="card map-card">
+      <div class="section-heading"><h2>Clinical System Map</h2><button id="resetScene" type="button" aria-label="Reset selected finding and filters">Reset</button></div>
+      <p class="instructions">Select a body region or finding to inspect the details stated in the lecture.</p>
+      
+      <div class="body-workspace">
+        <!-- Simplified Stylized Body Graphic with Hotspots -->
+        <div class="body-silhouette-container">
+          <svg class="body-svg" viewBox="0 0 200 450" aria-label="Human body map showing Cushing syndrome clinical findings">
+            <!-- Head / Neck -->
+            <circle cx="100" cy="45" r="28" class="body-part" data-target="moon-facies" role="button" tabindex="0" aria-label="Head: Moon facies" />
+            <!-- Upper Back / Neck -->
+            <ellipse cx="125" cy="75" rx="16" ry="12" class="body-part" data-target="buffalo-hump" role="button" tabindex="0" aria-label="Upper back: Buffalo hump" />
+            <!-- Torso / Abdomen -->
+            <path d="M 72 85 Q 100 80 128 85 L 138 190 Q 100 205 62 190 Z" class="body-part" data-target="truncal-obesity" role="button" tabindex="0" aria-label="Trunk: Truncal obesity & striae" />
+            <!-- Arms / Skin / Muscles -->
+            <path d="M 55 90 L 35 180 M 145 90 L 165 180" class="body-part" stroke-width="12" stroke-linecap="round" fill="none" data-target="muscle-weakness" role="button" tabindex="0" aria-label="Extremities: Muscle weakness & thin extremities" />
+            <!-- Lower body / Systemic -->
+            <path d="M 72 200 L 60 360 M 128 200 L 140 360" class="body-outline" stroke-width="14" stroke-linecap="round" fill="none" aria-label="Lower body region; no specific finding mapped here" />
+          </svg>
+          <div class="hotspot-hint">Click body areas or select from the categorized list below</div>
+        </div>
+
+        <!-- Categorized Finding Selector -->
+        <div class="categories-list" id="categoriesList">
+          <!-- Populated via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Panel: Evidence & Lecture Explanation Panel -->
+    <section class="card evidence-card" id="evidencePanel">
+      <div class="evidence-header">
+        <h2>Clinical Finding Detail</h2>
+        <span id="categoryBadge" class="badge">Select a finding</span>
+      </div>
+
+      <div id="evidenceContent" class="evidence-body">
+        <div class="empty-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <h3>No finding selected</h3>
+          <p>Choose a listed clinical finding to review what the lecture states.</p>
+        </div>
+      </div>
+
+      <div class="quick-filter-bar">
+        <button class="filter-btn active" data-filter="all">All Findings</button>
+        <button class="filter-btn" data-filter="Adipose">Adipose / Body</button>
+        <button class="filter-btn" data-filter="Cardiovascular & Muscle">Cardio & Muscle</button>
+        <button class="filter-btn" data-filter="Skin">Skin & Hair</button>
+        <button class="filter-btn" data-filter="Metabolic">Metabolic & Endocrine</button>
+        <button class="filter-btn" data-filter="Systemic">Systemic / Other</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Source Material: L8 Endocrine Hyperfunction of the Adrenal Gland I (Medicine) • Delta University for Science and Technology</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

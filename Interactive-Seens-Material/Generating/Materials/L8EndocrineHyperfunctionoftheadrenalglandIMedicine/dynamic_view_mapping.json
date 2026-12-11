@@ -1,0 +1,363 @@
+{
+  "material": "L8EndocrineHyperfunctionoftheadrenalglandIMedicine",
+  "route": "Medical",
+  "total_mappings": 10,
+  "mappings": [
+    {
+      "section_id": "S1",
+      "view_name": "AdrenalGland_MultiTierProcess",
+      "scene_type": "Process",
+      "visual_objects": [
+        "Adrenal gland cross-section",
+        "Outer cortex layer",
+        "Inner medulla layer",
+        "Zona glomerulosa zone",
+        "Zona fasciculata zone",
+        "Zona reticularis zone",
+        "Cholesterol molecules",
+        "Aldosterone output",
+        "Cortisol output",
+        "Androgens output",
+        "Catecholamines output"
+      ],
+      "animations": [
+        "Zoom into adrenal gland layers from outside to inside",
+        "Flow of cholesterol converting into specific steroid hormones within each cortical zone",
+        "Secretion of catecholamines from the inner medulla"
+      ],
+      "overlays": [
+        "Zona Glomerulosa: Mineralocorticoids (Aldosterone)",
+        "Zona Fasciculata: Glucocorticoids (Cortisol)",
+        "Zona Reticularis: Androgens",
+        "Adrenal Medulla: Catecholamines (Epinephrine/Norepinephrine)"
+      ],
+      "user_interactions": [
+        "slider: Zoom level into cortex zones",
+        "toggle: Highlight specific hormone pathway",
+        "button: Trigger hormone synthesis simulation"
+      ],
+      "visual_learning_goal": "Understand the anatomical division of the adrenal gland into the cortex and medulla, the three distinct zones of the cortex, and the specific hormones synthesized and secreted by each region.",
+      "perspectives": [
+        "Anatomical",
+        "Hormonal/Chemical",
+        "Functional"
+      ],
+      "lesson_id": "L1",
+      "lesson_title": "Adrenal Gland Structure and Hormones"
+    },
+    {
+      "section_id": "S1",
+      "view_name": "CushingSyndrome_ProcessSim",
+      "scene_type": "Process",
+      "visual_objects": [
+        "Thermostat master control switch",
+        "Local furnace burner",
+        "Cortisol production pathway"
+      ],
+      "animations": [
+        "Faulty master control switch signaling excess ACTH",
+        "Stuck local furnace burner overproducing cortisol"
+      ],
+      "overlays": [
+        "ACTH-dependent cause label",
+        "ACTH-independent cause label",
+        "Chronic cortisol exposure indicator"
+      ],
+      "user_interactions": [
+        "toggle: Switch between ACTH-dependent and ACTH-independent causes",
+        "slider: Cortisol output level"
+      ],
+      "visual_learning_goal": "Understand how chronic excess cortisol arises from either pituitary/ectopic ACTH or adrenal origins.",
+      "perspectives": [
+        "Diagnostic",
+        "Mechanical"
+      ],
+      "lesson_id": "L2",
+      "lesson_title": "Cushing Syndrome Overview and Causes"
+    },
+    {
+      "section_id": "S2",
+      "view_name": "CushingDiagnosis_ProcessSim",
+      "scene_type": "Process",
+      "visual_objects": [
+        "Security checkpoint vault",
+        "Screening test modality 1",
+        "Screening test modality 2",
+        "Screening test modality 3"
+      ],
+      "animations": [
+        "Sequential verification checkmarks activating upon positive screening tests"
+      ],
+      "overlays": [
+        "Required positive tests counter (2 of 3)",
+        "Source localization unlock status"
+      ],
+      "user_interactions": [
+        "toggle: Apply Screening Test 1",
+        "toggle: Apply Screening Test 2",
+        "toggle: Apply Screening Test 3",
+        "button: Proceed to Source Localization"
+      ],
+      "visual_learning_goal": "Understand that confirming Cushing syndrome requires at least two positive screening tests out of three before source localization.",
+      "perspectives": [
+        "Diagnostic"
+      ],
+      "lesson_id": "L2",
+      "lesson_title": "Cushing Syndrome Overview and Causes"
+    },
+    {
+      "section_id": "S1",
+      "view_name": "CushingSyndrome_Accumulation",
+      "scene_type": "Accumulation",
+      "visual_objects": [
+        "Metabolic redistribution warehouse environment",
+        "Human avatar showing extremities and trunk",
+        "Fat transport vectors (extremities to trunk)",
+        "Facial, truncal, and dorsocervical fat accumulation depots",
+        "Dermatological thinning texture overlays",
+        "Musculoskeletal wasting indicators"
+      ],
+      "animations": [
+        "Fat mobilization from peripheral limbs",
+        "Central deposition onto trunk, face (moon facies), and back (buffalo hump)",
+        "Dermal thinning pulse animation",
+        "Muscle mass reduction indicator"
+      ],
+      "overlays": [
+        "Excess Cortisol Overexposure Indicator",
+        "Central Obesity Label (Truncal, Moon Facies, Buffalo Hump)",
+        "Skin Atrophy & Striae Label",
+        "Proximal Muscle Wasting Label"
+      ],
+      "user_interactions": [
+        "slider: Cortisol Exposure Level",
+        "toggle: Metabolic vs Dermatological Focus",
+        "button: Reset Redistribution"
+      ],
+      "visual_learning_goal": "Understand how chronic glucocorticoid overexposure drives systemic metabolic redistribution, leading to central fat accumulation, skin changes, and musculoskeletal wasting.",
+      "perspectives": [
+        "Metabolic",
+        "Dermatological",
+        "Musculoskeletal",
+        "Diagnostic"
+      ],
+      "lesson_id": "L3",
+      "lesson_title": "Clinical Findings of Cushing Syndrome"
+    },
+    {
+      "section_id": "S1",
+      "view_name": "CushingScreening_MultiLayerFilter",
+      "scene_type": "Process",
+      "visual_objects": [
+        "Multi-layered security filter",
+        "Cortisol molecules",
+        "Urine free cortisol meter",
+        "Late-night salivary cortisol sensor",
+        "Low-dose dexamethasone suppression dial"
+      ],
+      "animations": [
+        "Cortisol molecules flowing through successive filter layers",
+        "Filtering out normal physiological fluctuations",
+        "Highlighting abnormal retained cortisol levels"
+      ],
+      "overlays": [
+        "24-hour Urinary Free Cortisol label",
+        "Late-Night Salivary Cortisol label",
+        "1-mg Overnight Dexamethasone Suppression Test label"
+      ],
+      "user_interactions": [
+        "slider: Cortisol baseline level",
+        "toggle: Test type (Urine, Saliva, Dexamethasone)"
+      ],
+      "visual_learning_goal": "Understand how first-line biochemical tests collectively filter and confirm hypercortisolism.",
+      "perspectives": [
+        "Diagnostic"
+      ],
+      "medical_3d_objects": [
+        "Hypothalamic-Pituitary-Adrenal Axis Pathway",
+        "Adrenal Glands"
+      ],
+      "clinical_overlays": [
+        "Cortisol Threshold Reference Range"
+      ],
+      "clinical_user_interactions": [
+        "Run Initial Screening Test"
+      ],
+      "lesson_id": "L4",
+      "lesson_title": "Diagnosis and Localization of Cushing Syndrome"
+    },
+    {
+      "section_id": "S2",
+      "view_name": "CushingLocalization_ForkInRoad",
+      "scene_type": "Comparison",
+      "visual_objects": [
+        "Fork in the road path",
+        "ACTH directional sign post",
+        "Pituitary and Ectopic pathway branch",
+        "Adrenal gland pathway branch",
+        "Plasma ACTH gauge"
+      ],
+      "animations": [
+        "ACTH needle swinging to direct the pathway",
+        "Molecules traveling down the ACTH-dependent route versus ACTH-independent route"
+      ],
+      "overlays": [
+        "ACTH < 5 pg/mL (ACTH-Independent / Adrenal)",
+        "ACTH > 20 pg/mL (ACTH-Dependent / Pituitary or Ectopic)"
+      ],
+      "user_interactions": [
+        "slider: Plasma ACTH concentration",
+        "button: Trace pathway"
+      ],
+      "visual_learning_goal": "Differentiate between ACTH-dependent and ACTH-independent causes of Cushing syndrome using plasma ACTH levels.",
+      "perspectives": [
+        "Diagnostic"
+      ],
+      "medical_3d_objects": [
+        "Pituitary Gland",
+        "Adrenal Glands",
+        "Lungs (Ectopic source)"
+      ],
+      "clinical_overlays": [
+        "Plasma ACTH Level Monitor"
+      ],
+      "clinical_user_interactions": [
+        "Measure Plasma ACTH"
+      ],
+      "lesson_id": "L4",
+      "lesson_title": "Diagnosis and Localization of Cushing Syndrome"
+    },
+    {
+      "section_id": "S1",
+      "view_name": "CushingSyndrome_ThreeLockVault",
+      "scene_type": "Process",
+      "visual_objects": [
+        "Three-lock security vault",
+        "Midnight salivary cortisol test key",
+        "24-hour urine free cortisol test key",
+        "Low-dose dexamethasone suppression test key",
+        "Excess cortisol production indicator"
+      ],
+      "animations": [
+        "Turning key 1 in the vault lock",
+        "Turning key 2 in the vault lock",
+        "Vault door opening to reveal excess cortisol"
+      ],
+      "overlays": [
+        "Midnight Salivary Cortisol",
+        "24-hour Urine Free Cortisol",
+        "Low-Dose Dexamethasone Suppression",
+        "Diagnosis Confirmation Status"
+      ],
+      "user_interactions": [
+        "toggle: Activate Midnight Salivary Test",
+        "toggle: Activate 24-hour Urine Test",
+        "toggle: Activate Low-Dose Dexamethasone Test"
+      ],
+      "visual_learning_goal": "Understand that establishing the diagnosis of hypercortisolism requires at least two positive first-line diagnostic modalities out of three.",
+      "perspectives": [
+        "Diagnostic"
+      ],
+      "lesson_id": "L5",
+      "lesson_title": "Diagnosis and ACTH Level Evaluation"
+    },
+    {
+      "section_id": "S2",
+      "view_name": "ACTHLevelEvaluation_MasterSwitch",
+      "scene_type": "Comparison",
+      "visual_objects": [
+        "Master control switch (Brain-Adrenal axis)",
+        "Pituitary gland (Brain)",
+        "Adrenal glands",
+        "ACTH hormone molecules",
+        "Cortisol output monitor"
+      ],
+      "animations": [
+        "Brain sending high ACTH signal to stimulate adrenals (ACTH-dependent)",
+        "Adrenal gland acting independently with suppressed ACTH (ACTH-independent)"
+      ],
+      "overlays": [
+        "ACTH-Dependent Pathway (High/Normal ACTH)",
+        "ACTH-Independent Pathway (Suppressed ACTH)",
+        "Pituitary vs Adrenal Source Indicator"
+      ],
+      "user_interactions": [
+        "slider: Adjust ACTH Level",
+        "toggle: Switch between Pituitary and Adrenal Drive"
+      ],
+      "visual_learning_goal": "Differentiate between ACTH-dependent causes where the pituitary drives the adrenals and ACTH-independent causes where the adrenal acts rogue with suppressed ACTH.",
+      "perspectives": [
+        "Diagnostic"
+      ],
+      "lesson_id": "L5",
+      "lesson_title": "Diagnosis and ACTH Level Evaluation"
+    },
+    {
+      "section_id": "S1",
+      "view_name": "CushingSyndrome_AccumulationSim",
+      "scene_type": "Accumulation",
+      "visual_objects": [
+        "Overflowing dam representing cortisol overproduction",
+        "Downstream metabolic pathways",
+        "Body composition alteration models",
+        "ACTH-dependent source node",
+        "ACTH-independent source node"
+      ],
+      "animations": [
+        "Dam water level rising to depict excess cortisol",
+        "Spillover flooding downstream metabolic pathways",
+        "Morphing body composition indicators based on fluid flow"
+      ],
+      "overlays": [
+        "Excess Cortisol Exposure Label",
+        "ACTH-Dependent vs. ACTH-Independent Classification Markers"
+      ],
+      "user_interactions": [
+        "slider: Cortisol Production Rate",
+        "toggle: ACTH Source Type (Dependent/Independent)"
+      ],
+      "visual_learning_goal": "Understand how excess cortisol exposure leads to characteristic systemic manifestations through ACTH-dependent and ACTH-independent causes via a flooding metaphor.",
+      "perspectives": [
+        "Mechanical",
+        "Chemical",
+        "Diagnostic"
+      ],
+      "lesson_id": "L6",
+      "lesson_title": "Symptoms, Causes, and Background of Cushing Syndrome"
+    },
+    {
+      "section_id": "S2",
+      "view_name": "CushingSyndrome_ProcessChecklist",
+      "scene_type": "Process",
+      "visual_objects": [
+        "Forensic checklist interface",
+        "Patient anatomical model highlighting physical symptoms",
+        "Moon facies visual indicator",
+        "Buffalo hump visual indicator",
+        "Biochemical diagnostic test panel"
+      ],
+      "animations": [
+        "Checklist items highlighting sequentially as symptoms are matched",
+        "Highlighting physical signs on anatomical model",
+        "Transition from clinical signs to first-line diagnostic tests"
+      ],
+      "overlays": [
+        "Symptom Match Indicator",
+        "First-Line Diagnostic Test Results",
+        "ACTH Level Evaluation Panel"
+      ],
+      "user_interactions": [
+        "toggle: Show/Hide Physical Symptoms",
+        "button: Run Diagnostic Test",
+        "slider: ACTH Level Threshold"
+      ],
+      "visual_learning_goal": "Learn how to recognize clinical signs of cortisol excess and apply first-line diagnostic tests followed by ACTH level evaluation.",
+      "perspectives": [
+        "Diagnostic",
+        "Interventional"
+      ],
+      "lesson_id": "L6",
+      "lesson_title": "Symptoms, Causes, and Background of Cushing Syndrome"
+    }
+  ]
+}

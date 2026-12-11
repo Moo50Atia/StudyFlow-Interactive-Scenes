@@ -1,0 +1,138 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hyperaldosteronism: Evaluation and Management Path</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header>
+    <h1>Hyperaldosteronism Evaluation &amp; Management</h1>
+    <p class="subtitle">Trace diagnostic classification, imaging, venous sampling, and treatment pathways based on lecture guidelines.</p>
+  </header>
+
+  <main class="container">
+    <!-- Step Navigation Indicator -->
+    <nav class="stepper" aria-label="Evaluation Steps">
+      <button class="step-btn active" data-step="1" id="nav-step-1">1. Renin &amp; Classification</button>
+      <button class="step-btn" data-step="2" id="nav-step-2">2. Imaging (CT/MRI)</button>
+      <button class="step-btn" data-step="3" id="nav-step-3">3. Adrenal Venous Sampling</button>
+      <button class="step-btn" data-step="4" id="nav-step-4">4. Management Pathway</button>
+    </nav>
+
+    <!-- Step 1: Renin Estimation -->
+    <section class="card step-content active" id="step-1-content">
+<div>
+        <h2>Step 1: Plasma Renin Estimation</h2>
+        <p class="instruction">Plasma renin estimation is essential to distinguish primary from secondary hyperaldosteronism. Choose a source category to inspect what the lecture states about plasma renin:</p>
+      </div>
+
+      <div class="choice-grid">
+        <div class="choice-card" tabindex="0" role="button" data-renin="primary">
+          <h3>Primary: intra-adrenal stimulus</h3>
+          <p>The lecture says estimate plasma renin to distinguish primary from secondary; it does not state a primary value or cutoff in the extracted text.</p>
+          <span class="badge">Primary Hyperaldosteronism</span>
+        </div>
+        <div class="choice-card" tabindex="0" role="button" data-renin="secondary">
+          <h3>Secondary: extra-adrenal stimulus</h3>
+          <p>The lecture states that low effective circulating volume can cause elevated renin; examples include renal artery stenosis, cirrhosis, and CHF.</p>
+          <span class="badge">Secondary Hyperaldosteronism</span>
+        </div>
+      </div>
+
+      <div class="feedback-box" id="step1-feedback" aria-live="polite">
+        <p>Select a source category to inspect the lecture statement. No cutoff is provided here.</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="to-step-2" disabled>Proceed to Imaging</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Imaging -->
+    <section class="card step-content" id="step-2-content">
+      <div>
+        <h2>Step 2: Adrenal Imaging (CT or MRI)</h2>
+        <p class="instruction">For Primary Hyperaldosteronism, CT or MRI is used to evaluate the adrenal glands. Select a source-listed adrenal finding to carry into the sampling review:</p>
+      </div>
+
+      <div class="choice-grid">
+        <div class="choice-card" tabindex="0" role="button" data-imaging="unilateral">
+          <h3>Unilateral adrenal adenoma</h3>
+          <p>Listed as a primary cause in about 70% of cases. An adrenal mass on imaging may still be incidental.</p>
+          <span class="badge">Listed primary cause</span>
+        </div>
+        <div class="choice-card" tabindex="0" role="button" data-imaging="bilateral">
+          <h3>Bilateral adrenal hyperplasia</h3>
+          <p>Listed as a primary cause in about 30% of cases. CT or MRI evaluates the adrenal glands.</p>
+          <span class="badge">Listed primary cause</span>
+        </div>
+      </div>
+
+      <div class="feedback-box" id="step2-feedback" aria-live="polite">
+        <p>Select an imaging finding to proceed.</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn secondary" id="back-to-1">Back</button>
+        <button class="btn primary" id="to-step-3" disabled>Proceed to Venous Sampling</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Adrenal Venous Sampling (AVS) -->
+    <section class="card step-content" id="step-3-content">
+      <div>
+        <h2>Step 3: Bilateral Adrenal Venous Sampling (AVS)</h2>
+        <p class="warning-banner"><strong>Lecture Warning:</strong> Bilateral adrenal venous sampling is performed before surgery even when CT reveals an adrenal mass, because masses can be incidental!</p>
+        <p class="instruction">The lecture gives an explicit interpretation for the result where both adrenal veins show high aldosterone secretion:</p>
+      </div>
+
+      <div class="choice-grid">
+        <div class="choice-card" tabindex="0" role="button" data-avs="other">
+          <h3>Other AVS result</h3>
+          <p>The lecture excerpt does not specify how to interpret other sampling patterns.</p>
+          <span class="badge">Interpretation not specified</span>
+        </div>
+        <div class="choice-card" tabindex="0" role="button" data-avs="bilateral_high">
+          <h3>Both Adrenal Veins Have High Secretion</h3>
+          <p>Bilateral excessive aldosterone production from both glands.</p>
+          <span class="badge">Bilateral Hyperplasia (Mass is Incidental!)</span>
+        </div>
+      </div>
+
+      <div class="feedback-box" id="step3-feedback" aria-live="polite">
+        <p>Select a sampling result. The source provides one explicit interpretation.</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn secondary" id="back-to-2">Back</button>
+        <button class="btn primary" id="to-step-4" disabled>Proceed to Management</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Management Pathway -->
+    <section class="card step-content" id="step-4-content">
+      <div>
+        <h2>Step 4: Management Decision Pathway</h2>
+        <p class="instruction">Based on your diagnostic evaluations, here is the appropriate management protocol:</p>
+      </div>
+
+      <div class="summary-box" id="final-summary">
+        <!-- Dynamic summary inserted via JS -->
+      </div>
+
+      <div class="actions">
+        <button class="btn secondary" id="back-to-3">Back</button>
+        <button class="btn" id="reset-btn">Reset Pathway</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Interactive educational scene based on Lecture 9: Hyperfunctioning of the Adrenal Gland II (Medicine).</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

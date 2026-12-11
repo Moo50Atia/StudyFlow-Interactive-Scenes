@@ -1,0 +1,242 @@
+{
+  "material": "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine",
+  "route": "Medical",
+  "total_mappings": 7,
+  "mappings": [
+    {
+      "section_id": "S1",
+      "view_name": "AdrenalBiosynthesis_AssemblyLine",
+      "scene_type": "Process",
+      "visual_objects": [
+        "Cholesterol raw material",
+        "Adrenal cortex zones",
+        "Enzymatic workstation operators",
+        "Mineralocorticoid pathway track",
+        "Glucocorticoid pathway track",
+        "Sex steroid pathway track"
+      ],
+      "animations": [
+        "Cholesterol entry into the multi-track assembly line",
+        "Enzymatic worker transformations at each station",
+        "Divergence of products into mineralocorticoids, glucocorticoids, and sex steroids"
+      ],
+      "overlays": [
+        "Zone labels: Zona Glomerulosa, Zona Fasciculata, Zona Reticularis",
+        "Enzyme labels at each station",
+        "Final hormone output markers"
+      ],
+      "user_interactions": [
+        "slider: Enzymatic Activity Rate",
+        "toggle: Highlight Pathway",
+        "button: Reset Assembly Line"
+      ],
+      "visual_learning_goal": "Understand how cholesterol is processed through specific enzymatic pathways across different adrenal cortex zones to yield mineralocorticoids, glucocorticoids, and sex steroids.",
+      "perspectives": [
+        "Chemical",
+        "Mechanical",
+        "Diagnostic"
+      ],
+      "lesson_id": "L1",
+      "lesson_title": "Enzymes in Cortisol and Hormone Synthesis"
+    },
+    {
+      "section_id": "S1",
+      "view_name": "Hyperaldosteronism_Comparison",
+      "scene_type": "Comparison",
+      "visual_objects": [
+        "Balancing scale",
+        "Blood pressure monitor",
+        "Sodium retention indicators",
+        "Potassium excretion markers",
+        "Pharmacological blockade agents"
+      ],
+      "animations": [
+        "Scale tilting based on electrolyte levels",
+        "Blood pressure gauge fluctuating",
+        "Pharmacological agents applied to correct balance"
+      ],
+      "overlays": [
+        "Blood pressure: 160/100 mmHg",
+        "Serum Sodium: High",
+        "Serum Potassium: Low",
+        "Aldosterone Antagonist Effect"
+      ],
+      "user_interactions": [
+        "slider: Aldosterone Blockade Dose",
+        "toggle: Electrolyte View Mode",
+        "button: Apply Treatment"
+      ],
+      "visual_learning_goal": "Understand the diagnostic evaluation and therapeutic approaches for hyperaldosteronism by visualizing the balance between hypertensive/electrolyte imbalances and pharmacological interventions.",
+      "perspectives": [
+        "Diagnostic",
+        "Chemical",
+        "Interventional"
+      ],
+      "lesson_id": "L2",
+      "lesson_title": "Clinical Diagnosis and Management"
+    },
+    {
+      "section_id": "S1",
+      "view_name": "Hyperaldosteronism_ControlRoomProcess",
+      "scene_type": "Process",
+      "visual_objects": [
+        "Adrenal cortex model",
+        "Chemical plant control room console",
+        "Fluid pressure valves",
+        "Hormonal switches for mineralocorticoids"
+      ],
+      "animations": [
+        "Switch activation showing hormonal excess",
+        "Fluid pressure gauge fluctuation in response to valve settings"
+      ],
+      "overlays": [
+        "Introduction to Hyperaldosteronism and Course Overview",
+        "Mineralocorticoid Excess Indicator"
+      ],
+      "user_interactions": [
+        "slider: Hormone Level Regulation",
+        "toggle: Adrenal Cortex vs. Control Room View"
+      ],
+      "visual_learning_goal": "Understand the foundational orientation of adrenal gland hyperfunctioning and how mineralocorticoid excess originates from the adrenal cortex.",
+      "perspectives": [
+        "Mechanical",
+        "Chemical",
+        "Diagnostic"
+      ],
+      "lesson_id": "L3",
+      "lesson_title": "Hyperaldosteronism Overview and Causes"
+    },
+    {
+      "section_id": "S1",
+      "view_name": "Hyperaldosteronism_OverviewMap",
+      "scene_type": "Process",
+      "visual_objects": [
+        "Adrenal Gland 3D Model",
+        "Adrenal Cortex Cross-Section",
+        "Zona Glomerulosa Layer Highlight",
+        "Aldosterone Secretion Molecules"
+      ],
+      "animations": [
+        "Zoom into adrenal cortex",
+        "Highlight zona glomerulosa",
+        "Animate aldosterone molecule release"
+      ],
+      "overlays": [
+        "Adrenal Cortex Layers",
+        "Zona Glomerulosa Label",
+        "Primary Focus: Hyperaldosteronism Banner"
+      ],
+      "user_interactions": [
+        "toggle: Highlight Zona Glomerulosa",
+        "button: Reset View"
+      ],
+      "visual_learning_goal": "Understand the anatomical origin of aldosterone within the zona glomerulosa of the adrenal cortex and recognize the overview of hyperfunctioning adrenal disorders.",
+      "perspectives": [
+        "Anatomical",
+        "Diagnostic"
+      ],
+      "lesson_id": "L4",
+      "lesson_title": "Primary and Secondary Aldosteronism Comparison"
+    },
+    {
+      "section_id": "S1",
+      "view_name": "Hyperaldosteronism_FactoryProcess",
+      "scene_type": "Process",
+      "visual_objects": [
+        "Adrenal Gland Factory",
+        "Aldosterone Production Lines",
+        "Androgen Excess Processing Units",
+        "Systemic Balance Monitor"
+      ],
+      "animations": [
+        "Overproduction pulse of aldosterone",
+        "Systemic imbalance warning flash"
+      ],
+      "overlays": [
+        "Hyperfunctioning State Indicator",
+        "Hormone Output Metrics"
+      ],
+      "user_interactions": [
+        "slider: Production Rate",
+        "toggle: System Balance View"
+      ],
+      "visual_learning_goal": "Understand how adrenal gland hyperfunctioning leads to overproduction of aldosterone and disrupts systemic balance.",
+      "perspectives": [
+        "Mechanical",
+        "Chemical",
+        "Diagnostic"
+      ],
+      "lesson_id": "L5",
+      "lesson_title": "Diagnosis and Treatment of Hyperaldosteronism"
+    },
+    {
+      "section_id": "S1",
+      "view_name": "AdrenalAndrogenExcess_Process",
+      "scene_type": "Process",
+      "visual_objects": [
+        "Adrenal Gland Factory",
+        "Raw Steroid Materials",
+        "Androgen Production Line",
+        "Congenital Adrenal Hyperplasia Pathological Block"
+      ],
+      "animations": [
+        "Diverting raw steroid materials toward the androgen production line",
+        "Highlighting overactive manufacturing of adrenal androgens"
+      ],
+      "overlays": [
+        "Excess production of adrenal androgens",
+        "Driven by congenital adrenal hyperplasia"
+      ],
+      "user_interactions": [
+        "slider: Enzyme Block Severity",
+        "toggle: Normal vs Pathological Pathway"
+      ],
+      "visual_learning_goal": "Understand how pathological conditions like congenital adrenal hyperplasia drive the overactive production and diversion of raw steroid materials toward adrenal androgen excess.",
+      "perspectives": [
+        "Chemical",
+        "Diagnostic"
+      ],
+      "lesson_id": "L6",
+      "lesson_title": "Adrenal Androgen Excess Causes and Clinical Presentation"
+    },
+    {
+      "section_id": "S1",
+      "view_name": "Hyperaldosteronism_AssemblyLineProcess",
+      "scene_type": "Process",
+      "visual_objects": [
+        "Factory assembly line",
+        "Blocked enzyme valve",
+        "Main pathway conveyor",
+        "Overflowing side-channel",
+        "Sodium reabsorption bins",
+        "Potassium excretion channels"
+      ],
+      "animations": [
+        "Conveyor belt moving material forward",
+        "Valve closing to block main path",
+        "Material overflowing into side-channel",
+        "Sodium accumulating in bins",
+        "Potassium being actively excreted"
+      ],
+      "overlays": [
+        "Excess Mineralocorticoid Production",
+        "Sodium Reabsorption Active",
+        "Potassium Excretion Active",
+        "Blocked Pathway Indicator"
+      ],
+      "user_interactions": [
+        "slider: Enzyme Blockage Severity",
+        "toggle: Mineralocorticoid Pathway View",
+        "button: Reset Simulation"
+      ],
+      "visual_learning_goal": "Understand how excess mineralocorticoid production from blocked pathways leads to sodium reabsorption and potassium excretion via a diverted factory metaphor.",
+      "perspectives": [
+        "Mechanical",
+        "Chemical",
+        "Diagnostic"
+      ],
+      "lesson_id": "L7",
+      "lesson_title": "Congenital Adrenal Hyperplasia Causes and Pathways"
+    }
+  ]
+}

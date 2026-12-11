@@ -1,0 +1,14 @@
+{
+  "material_name": "L8EndocrineHyperfunctionoftheadrenalglandIMedicine",
+  "language": "English",
+  "route": "Medical",
+  "domain": "Endocrinology",
+  "chapter_pattern": "lecture",
+  "mini_chapter_pattern": "",
+  "lesson_pattern": "",
+  "has_toc": false,
+  "toc_page_range": [],
+  "special_handling": {
+    "notes": "Contains watermarks and faculty headers from Delta University for Science and Technology"
+  }
+}

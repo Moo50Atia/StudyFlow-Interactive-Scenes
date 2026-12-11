@@ -1,0 +1,33 @@
+{
+  "domain": "Endocrinology",
+  "route": "Medical",
+  "confidence": 1.0,
+  "fallback_used": false,
+  "keyword_scores": {
+    "Medical": {
+      "hits": 12,
+      "total_keywords": 45,
+      "score": 0.267
+    },
+    "Engineering": {
+      "hits": 0,
+      "total_keywords": 30,
+      "score": 0.0
+    },
+    "Computer Science": {
+      "hits": 0,
+      "total_keywords": 26,
+      "score": 0.0
+    },
+    "Mathematics": {
+      "hits": 1,
+      "total_keywords": 26,
+      "score": 0.038
+    },
+    "Physics": {
+      "hits": 0,
+      "total_keywords": 24,
+      "score": 0.0
+    }
+  }
+}

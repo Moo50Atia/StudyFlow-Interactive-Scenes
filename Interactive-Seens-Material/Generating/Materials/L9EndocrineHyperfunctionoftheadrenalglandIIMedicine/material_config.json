@@ -1,0 +1,15 @@
+{
+  "material_name": "L9EndocrineHyperfunctionoftheadrenalglandIIMedicine",
+  "language": "English",
+  "route": "Medical",
+  "domain": "Endocrinology",
+  "chapter_pattern": "",
+  "mini_chapter_pattern": "",
+  "lesson_pattern": "lecture",
+  "has_toc": false,
+  "toc_page_range": [],
+  "special_handling": {
+    "document_type": "lecture_slides",
+    "academic_level": "Level 4, Semester 7"
+  }
+}

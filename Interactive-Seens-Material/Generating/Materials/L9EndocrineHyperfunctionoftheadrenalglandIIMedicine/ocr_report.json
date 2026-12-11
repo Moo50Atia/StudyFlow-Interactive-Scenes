@@ -1,0 +1,215 @@
+{
+  "source_file": "source.pdf",
+  "processed_at": "2026-11-24T03:03:43.939548+00:00",
+  "total_pages_processed": 26,
+  "pages": [
+    {
+      "page": 1,
+      "type": "PRINTED_TEXT",
+      "confidence": 91.06,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 170,
+      "processing_time_ms": 2904.1
+    },
+    {
+      "page": 2,
+      "type": "PRINTED_TEXT",
+      "confidence": 72.0,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 221,
+      "processing_time_ms": 2564.1
+    },
+    {
+      "page": 3,
+      "type": "PRINTED_TEXT",
+      "confidence": 79.04,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 122,
+      "processing_time_ms": 2173.5
+    },
+    {
+      "page": 4,
+      "type": "PRINTED_TEXT",
+      "confidence": 90.67,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 239,
+      "processing_time_ms": 2025.0
+    },
+    {
+      "page": 5,
+      "type": "PRINTED_TEXT",
+      "confidence": 79.2,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 98,
+      "processing_time_ms": 1868.5
+    },
+    {
+      "page": 6,
+      "type": "PRINTED_TEXT",
+      "confidence": 78.26,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 167,
+      "processing_time_ms": 1732.9
+    },
+    {
+      "page": 7,
+      "type": "PRINTED_TEXT",
+      "confidence": 90.35,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 243,
+      "processing_time_ms": 1884.0
+    },
+    {
+      "page": 8,
+      "type": "PRINTED_TEXT",
+      "confidence": 93.16,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 592,
+      "processing_time_ms": 2818.3
+    },
+    {
+      "page": 9,
+      "type": "PRINTED_TEXT",
+      "confidence": 84.06,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 290,
+      "processing_time_ms": 2365.1
+    },
+    {
+      "page": 10,
+      "type": "PRINTED_TEXT",
+      "confidence": 89.43,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 474,
+      "processing_time_ms": 2425.3
+    },
+    {
+      "page": 11,
+      "type": "MIXED",
+      "confidence": 69.59,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 196,
+      "processing_time_ms": 2826.4
+    },
+    {
+      "page": 12,
+      "type": "PRINTED_TEXT",
+      "confidence": 83.15,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 810,
+      "processing_time_ms": 3190.9
+    },
+    {
+      "page": 13,
+      "type": "PRINTED_TEXT",
+      "confidence": 92.61,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 398,
+      "processing_time_ms": 2258.1
+    },
+    {
+      "page": 14,
+      "type": "PRINTED_TEXT",
+      "confidence": 86.67,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 258,
+      "processing_time_ms": 2137.4
+    },
+    {
+      "page": 15,
+      "type": "PRINTED_TEXT",
+      "confidence": 83.16,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 113,
+      "processing_time_ms": 1873.5
+    },
+    {
+      "page": 16,
+      "type": "PRINTED_TEXT",
+      "confidence": 87.24,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 379,
+      "processing_time_ms": 2206.2
+    },
+    {
+      "page": 17,
+      "type": "PRINTED_TEXT",
+      "confidence": 87.84,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 160,
+      "processing_time_ms": 1665.3
+    },
+    {
+      "page": 18,
+      "type": "PRINTED_TEXT",
+      "confidence": 85.77,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 376,
+      "processing_time_ms": 2200.0
+    },
+    {
+      "page": 19,
+      "type": "PRINTED_TEXT",
+      "confidence": 76.73,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 124,
+      "processing_time_ms": 1858.2
+    },
+    {
+      "page": 20,
+      "type": "PRINTED_TEXT",
+      "confidence": 94.12,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 347,
+      "processing_time_ms": 2693.2
+    },
+    {
+      "page": 21,
+      "type": "PRINTED_TEXT",
+      "confidence": 73.79,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 64,
+      "processing_time_ms": 2486.6
+    },
+    {
+      "page": 22,
+      "type": "MIXED",
+      "confidence": 66.36,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 292,
+      "processing_time_ms": 2950.8
+    },
+    {
+      "page": 23,
+      "type": "PRINTED_TEXT",
+      "confidence": 91.77,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 358,
+      "processing_time_ms": 2136.3
+    },
+    {
+      "page": 24,
+      "type": "PRINTED_TEXT",
+      "confidence": 82.12,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 95,
+      "processing_time_ms": 1451.3
+    },
+    {
+      "page": 25,
+      "type": "PRINTED_TEXT",
+      "confidence": 86.65,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 215,
+      "processing_time_ms": 1961.2
+    },
+    {
+      "page": 26,
+      "type": "MIXED",
+      "confidence": 68.14,
+      "ocr_engine": "tesseract",
+      "chars_extracted": 133,
+      "processing_time_ms": 2721.9
+    }
+  ]
+}

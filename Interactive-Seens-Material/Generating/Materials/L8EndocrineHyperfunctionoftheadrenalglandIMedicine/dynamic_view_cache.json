@@ -1,0 +1,27 @@
+{
+  "total_entries": 2,
+  "hits": 8,
+  "misses": 2,
+  "entries": {
+    "1c8b7e391fa9a194e3c952a48ace0a86e5e5c263a1754c1ac9d29647871b9c1c": {
+      "section_id": "S1",
+      "view_name": "AdrenalGland_MultiTierProcess",
+      "scene_type": "Process",
+      "prompt_type": "concept_dynamic_view",
+      "prompt": "Scene Setup: A detailed 3D cross-section of the adrenal gland showing the distinct outer cortex and inner medulla, with sub-layers of the cortex (zona glomerulosa, zona fasciculata, zona reticularis) clearly defined. Includes floating cholesterol molecules, synthesized hormone outputs (aldosterone, cortisol, androgens, catecholamines), and a View Mode Toggle for Anatomical, Hormonal/Chemical, and Functional perspectives.\nInteractions: Slider to control zoom level into specific cortex zones, toggle to highlight specific hormone synthesis pathways, and a button to trigger the hormone synthesis simulation from cholesterol.\nAnimation: The simulation begins with cholesterol molecules entering the respective zones. In zona glomerulosa, enzymatic conversion produces aldosterone; in zona fasciculata, cortisol; in zona reticularis, androgens; and in the medulla, catecholamines. Visualizing the pathway toggles highlights the receptor-binding and biochemical cascades.\nFinal State: The user clearly distinguishes between the structural anatomy and the specific endocrine outputs of each adrenal zone, correcting the misconception that the entire gland produces uniform hormones.",
+      "file_name": "Material_L1-Topic_AdrenalGland_MultiTierProcess.html",
+      "lesson_id": "L1",
+      "lesson_title": "Adrenal Gland Structure and Hormones"
+    },
+    "85fd3122feccd81c7dcf06aebf607e42845a29291729b362fa8e552619fbeede": {
+      "section_id": "S2",
+      "view_name": "CushingDiagnosis_ProcessSim",
+      "scene_type": "Process",
+      "prompt_type": "concept_dynamic_view",
+      "prompt": "Scene Setup: A security checkpoint vault styled as a diagnostic portal featuring three distinct screening test modality terminals representing 24-hour urinary free cortisol, late-night salivary cortisol, and overnight dexamethasone suppression test. View Mode Toggle is set to Diagnostic, displaying clinical workflow panels. Interactions: Toggles labeled 'Apply Screening Test 1', 'Apply Screening Test 2', and 'Apply Screening Test 3' to activate individual diagnostic modalities; a button labeled 'Proceed to Source Localization'. Animation: Activating each toggle initiates a biochemical analysis sequence displaying cortisol level outputs on the terminal screens. If fewer than two tests are positive, the vault doors remain locked with a warning overlay correcting the misconception that a single positive test confirms Cushing syndrome. When at least two tests show positive results, the security vault doors unlock and swing open. Final State: Vault doors fully open with at least two positive screening test results displayed, enabling access to the source localization phase and confirming the diagnostic criteria for Cushing syndrome.",
+      "file_name": "Material_L1-Topic_CushingDiagnosis_ProcessSim.html",
+      "lesson_id": "L2",
+      "lesson_title": "Cushing Syndrome Overview and Causes"
+    }
+  }
+}
